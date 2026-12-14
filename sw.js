@@ -1,5 +1,5 @@
-const CACHE='aomori-v7';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-512.png'];
+const CACHE='aomori-v8';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-512.png','./trip.ics'];
 
 self.addEventListener('install',e=>{
   self.skipWaiting();
@@ -20,10 +20,16 @@ self.addEventListener('fetch',e=>{
     caches.match(e.request,{ignoreSearch:true}).then(hit=>{
       if(hit)return hit;
       return fetch(e.request).then(res=>{
-        const cp=res.clone();
-        caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});
+        // 只缓存成功响应，别把 404 也存下来
+        if(res && res.ok){
+          const cp=res.clone();
+          caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});
+        }
         return res;
-      }).catch(()=>caches.match('./index.html'));
+      }).catch(()=>{
+        if(e.request.mode==='navigate')return caches.match('./index.html');
+        return new Response('',{status:504,statusText:'offline'});
+      });
     })
   );
 });
