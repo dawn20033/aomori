@@ -1,0 +1,1745 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="青森行程">
+<meta name="format-detection" content="telephone=no">
+<title>函馆·青森 19 天 · 2027 冬</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2307080a'/%3E%3Cpath d='M31 15l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='%238ab4ff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#07080a;--bg2:#0b0c0f;--card:#121519;--card2:#171b20;--card3:#1f242b;
+  --line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.13);
+  --txt:#eef0f3;--txt2:#a7adb6;--dim:#767d88;--dim2:#565d67;
+  --ice:#8ab4ff;--amber:#e2aa62;--green:#7fd0a6;--red:#e87b72;--violet:#b6a3f0;--pink:#e896a8;
+  --dotc:rgba(255,255,255,.24);
+  --r:20px;--r2:15px;
+}
+body.light{
+  --bg:#fbfbfc;--bg2:#f4f5f7;--card:#ffffff;--card2:#f6f7f9;--card3:#eef0f3;
+  --line:rgba(15,20,25,.11);--line2:rgba(15,20,25,.18);
+  --txt:#111418;--txt2:#4b545e;--dim:#6b7480;--dim2:#8d959e;
+  --ice:#1d5fd1;--amber:#96601a;--green:#0e7350;--red:#c0473c;--violet:#5b45b8;--pink:#b6405c;
+  --dotc:rgba(15,20,25,.26);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+body{
+  margin:0;background:var(--bg);color:var(--txt);
+  font:16px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  padding-bottom:calc(80px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;touch-action:manipulation;
+  transition:background .3s,color .3s;
+}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--ice);text-decoration:none}
+
+/* ── header ── */
+header{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;
+  background:var(--bg);background:color-mix(in srgb,var(--bg) 82%,transparent);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
+  border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top)) 18px 10px;
+}
+.hwrap{flex:1;min-width:0;max-width:760px}
+#hdt{font-size:15.5px;font-weight:620;letter-spacing:-.15px;line-height:1.25}
+#hds{font-size:11px;color:var(--dim2);margin-top:2px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{
+  width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);
+  background:transparent;color:var(--dim);font-size:15px;line-height:1;display:grid;place-items:center;
+}
+.hbtn:active{transform:scale(.92);background:var(--card2)}
+#back{font-size:20px;padding-bottom:2px}
+
+/* ── layout ── */
+main{max-width:760px;margin:0 auto;padding:2px 18px 30px}
+main>section{display:none}
+main>section.on{display:block;animation:rise .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* ── type ── */
+.h1{font-size:32px;font-weight:680;letter-spacing:-1.3px;line-height:1.12;margin:22px 0 4px}
+.h2{font-size:19px;font-weight:640;letter-spacing:-.4px;margin:0}
+.sub{color:var(--dim);font-size:12.8px;line-height:1.55;letter-spacing:.01em}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--dim2);font-weight:600}
+.sec{display:flex;align-items:center;gap:9px;margin:34px 0 12px;font-size:10.5px;letter-spacing:.2em;color:var(--dim);font-weight:600}
+.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.sec .d{width:4px;height:4px;border-radius:50%;background:var(--dim2);flex:0 0 auto}
+
+/* ── cards ── */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 18px;margin:10px 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+}
+body.light .card{box-shadow:0 1px 3px rgba(16,24,32,.055)}
+.card.tight{padding:5px 16px}
+.card.flat{box-shadow:none;background:transparent;border-color:var(--line);padding:12px 0}
+.card.flat .note{font-size:12px}
+
+.hero{
+  position:relative;overflow:hidden;border-radius:26px;padding:22px 20px 18px;margin:16px 0 6px;
+  border:1px solid var(--line);
+  background:
+    radial-gradient(115% 85% at 103% -14%,color-mix(in srgb,var(--ice) 17%,transparent),transparent 56%),
+    var(--card);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
+}
+.hero .big{font-size:11px;color:var(--ice);font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.hero .d{font-size:33px;font-weight:700;letter-spacing:-1.6px;line-height:1.08;margin:6px 0 7px}
+.hero .r{font-size:13px;color:var(--txt2);line-height:1.6;letter-spacing:.01em}
+.hero .rule{height:1px;background:linear-gradient(90deg,var(--line2),transparent);margin:15px 0 0}
+
+/* ── chips ── */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{
+  font-size:11.5px;padding:4px 10px;border-radius:999px;background:transparent;
+  border:1px solid var(--line);color:var(--dim);white-space:nowrap;letter-spacing:.01em;
+}
+.chip.on{color:var(--ice);border-color:color-mix(in srgb,var(--ice) 30%,var(--line))}
+.chip.cash{color:var(--txt2);border-color:var(--line2)}
+.chip.warm{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 30%,var(--line))}
+button.chip{min-height:34px;padding:7px 13px;font-size:12px;color:var(--txt2)}
+button.chip:active{transform:scale(.96);background:var(--card2)}
+
+/* ── timeline ── */
+.tl{display:grid;grid-template-columns:48px 1fr;gap:0 14px;margin-top:14px}
+.tl .t{font-size:11.5px;color:var(--dim2);font-variant-numeric:tabular-nums;padding:3px 0 13px;text-align:right;letter-spacing:-.02em}
+.tl .b{padding:0 0 15px 14px;border-left:1px solid var(--line);position:relative}
+.tl .b:last-of-type{border-left-color:transparent}
+.tl .b:before{
+  content:"";position:absolute;left:-3.5px;top:7px;width:6px;height:6px;border-radius:50%;
+  background:var(--card);border:1.4px solid var(--dotc);box-shadow:0 0 0 3px var(--card);
+}
+.tl .b.k:before{border-color:var(--ice);background:var(--ice)}
+.tl .b.w:before{border-color:var(--amber);background:var(--amber)}
+.tl .tt{font-size:15px;font-weight:530;line-height:1.5;letter-spacing:-.15px}
+.tl .td{font-size:12.5px;color:var(--dim);margin-top:3px;line-height:1.55}
+.tg{display:inline-block;font-size:9.5px;padding:1px 5px;border-radius:4px;margin-left:6px;vertical-align:2px;font-weight:600;letter-spacing:.06em}
+.tg.r{color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 32%,transparent)}
+.tg.n{color:var(--ice);border:1px solid color-mix(in srgb,var(--ice) 32%,transparent)}
+.tg.h{color:var(--red);border:1px solid color-mix(in srgb,var(--red) 34%,transparent)}
+.pin{
+  display:inline-grid;place-items:center;width:21px;height:21px;border-radius:6px;margin-left:6px;
+  vertical-align:-4px;background:transparent;border:1px solid var(--line);color:var(--dim);
+}
+.pin:active{color:var(--ice);border-color:var(--ice)}
+.pin svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.7}
+.warn{
+  border:1px solid color-mix(in srgb,var(--amber) 20%,var(--line));
+  background:color-mix(in srgb,var(--amber) 5%,transparent);
+  border-radius:14px;padding:12px 14px;margin-top:14px;font-size:12.8px;line-height:1.65;color:var(--txt2);
+}
+.warn b{color:var(--amber);font-weight:600}
+.warn .lb{display:flex;align-items:center;gap:6px;font-size:9.5px;letter-spacing:.16em;color:var(--amber);margin-bottom:5px;font-weight:600}
+.warn .lb:before{content:"";width:4px;height:4px;border-radius:50%;background:var(--amber)}
+
+/* ── day list ── */
+.tripbar{display:flex;gap:2px;margin:16px 0 8px}
+.tripbar b{flex:1;height:14px;border-radius:2px;position:relative;background:var(--card3);border:0;opacity:.9}
+.tripbar b:after{content:"";position:absolute;inset:0;border-radius:2px;background:currentColor;opacity:.8}
+.tripbar b.today:after{opacity:1;box-shadow:0 0 0 1px var(--txt) inset}
+details.day{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r2);margin:8px 0;overflow:hidden;
+  scroll-margin-top:64px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
+}
+details.day>summary{list-style:none;cursor:pointer;padding:0;display:flex;align-items:stretch;min-height:64px}
+details.day>summary::-webkit-details-marker{display:none}
+details.day .rail{flex:0 0 2.5px;opacity:.55}
+details.day .dt{flex:0 0 56px;padding:13px 0 13px 14px;font-size:10.5px;color:var(--dim2);line-height:1.4;font-variant-numeric:tabular-nums}
+details.day .dt b{display:block;font-size:15.5px;color:var(--txt);font-weight:640;letter-spacing:-.5px}
+details.day .dp{flex:1;min-width:0;padding:13px 8px 13px 6px}
+details.day .dp .c{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.1px}
+details.day .dp .s{font-size:11px;color:var(--dim2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+details.day .ar{flex:0 0 auto;align-self:center;color:var(--dim2);font-size:10px;padding:0 16px 0 4px;transition:transform .24s}
+details.day[open] .ar{transform:rotate(90deg)}
+details.day[open]>summary{border-bottom:1px solid var(--line)}
+details.day.is-today{border-color:color-mix(in srgb,var(--ice) 34%,var(--line))}
+details.day.is-today .dt b{color:var(--ice)}
+.dbody{padding:2px 16px 16px}
+.dbody .chips{margin:13px 0 0}
+
+/* ── check list ── */
+.chk{display:flex;gap:12px;align-items:flex-start;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.chk:last-child{border-bottom:0}
+.chk input{
+  appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1.5px solid var(--line2);border-radius:50%;
+  flex:0 0 auto;margin:2px 0 0;position:relative;background:transparent;
+}
+.chk input:checked{background:var(--ice);border-color:var(--ice)}
+.chk input:checked:after{
+  content:"";position:absolute;left:5.5px;top:1.5px;width:5.5px;height:10px;border:1.8px solid #040a12;
+  border-top:0;border-left:0;transform:rotate(43deg);
+}
+.chk .t{font-size:14px;font-weight:510;line-height:1.5;letter-spacing:-.1px}
+.chk .m{font-size:11.5px;color:var(--dim2);margin-top:3px;line-height:1.55}
+.chk.done .t{color:var(--dim2);text-decoration:line-through;text-decoration-thickness:1px}
+.chk.done .m{opacity:.45}
+.p1 .t:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:2px}
+.bar{height:3px;border-radius:2px;background:var(--card3);overflow:hidden;margin:12px 0 2px}
+.bar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,var(--ice),var(--green));transition:width .4s}
+
+/* ── calls ── */
+.callbtn{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:58px;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:12px 16px;margin:8px 0;color:var(--txt);
+}
+.callbtn:active{background:var(--card2)}
+.callbtn .nm{font-size:14px;font-weight:600;letter-spacing:-.1px}
+.callbtn .no{font-size:11.5px;color:var(--dim2);font-variant-numeric:tabular-nums;margin-top:2px}
+.callbtn .go{margin-left:auto;font-size:11.5px;color:var(--ice);border:1px solid color-mix(in srgb,var(--ice) 26%,var(--line));padding:6px 12px;border-radius:999px;flex:0 0 auto}
+
+/* ── money ── */
+.mrow{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.mrow:last-child{border-bottom:0}
+.mrow .d{flex:0 0 42px;color:var(--dim2);font-size:11.5px;font-variant-numeric:tabular-nums}
+.mrow .c{flex:1;min-width:0;line-height:1.45}
+.mrow .a{font-variant-numeric:tabular-nums;font-weight:600;font-size:13.5px}
+.mrow .n{color:var(--dim2);font-size:11px;margin-top:2px;line-height:1.45}
+.big2{font-size:34px;font-weight:700;letter-spacing:-1.8px;font-variant-numeric:tabular-nums;line-height:1.1}
+.conv{display:flex;align-items:center;gap:12px;margin-top:10px}
+.conv input{
+  flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:12px;
+  padding:11px 13px;font-size:16px;font-variant-numeric:tabular-nums;
+}
+.conv input:focus{outline:none;border-color:var(--ice)}
+.conv .u{font-size:11.5px;color:var(--dim2);flex:0 0 auto;width:46px}
+.note{font-size:12px;color:var(--dim2);line-height:1.75}
+.note b{color:var(--txt2);font-weight:600}
+ul.plain{margin:4px 0 0;padding-left:16px;font-size:12.8px;color:var(--dim);line-height:1.85}
+ul.plain li{margin:5px 0}
+
+/* ── gear / lang / links ── */
+.grp{margin:18px 0 0}
+.grp .gh{font-size:10px;color:var(--dim2);letter-spacing:.18em;font-weight:600;margin-bottom:4px}
+.jp{border-top:1px solid var(--line);padding:12px 0}
+.jp:first-child{border-top:0}
+.jp .a{font-size:14px;font-weight:540}
+.jp .b{font-size:12.2px;color:var(--dim2);margin-top:3px;line-height:1.6}
+.lnk{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13.4px;color:var(--txt)}
+.lnk:last-child{border-bottom:0}
+.lnk .x{margin-left:auto;color:var(--dim2);font-size:11px}
+
+/* ── more grid ── */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.tile{
+  display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:15px 15px;
+  min-height:92px;color:var(--txt);
+}
+.tile:active{background:var(--card2);transform:scale(.985)}
+.tile .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;margin-bottom:3px;background:transparent}
+.tile .ic svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tile .tt{font-size:13.5px;font-weight:600;letter-spacing:-.1px}
+.tile .dd{font-size:11px;color:var(--dim2);line-height:1.4}
+.tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;min-height:72px}
+.tile.wide .ic{margin-bottom:0;flex:0 0 auto}
+.tile.wide .tt{flex:0 0 auto}
+.tile.wide .dd{margin-left:auto;text-align:right;max-width:56%}
+
+/* ── explore ── */
+.cityrow{display:flex;gap:5px;overflow-x:auto;padding:14px 0 4px;margin:0 -18px;padding-left:18px;padding-right:18px;scrollbar-width:none}
+.cityrow::-webkit-scrollbar{display:none}
+.cbtn{
+  flex:0 0 auto;min-height:32px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);
+  background:transparent;color:var(--dim);font-size:11.5px;display:flex;align-items:center;gap:5px;
+}
+.cbtn i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
+.cbtn.on{color:var(--txt);border-color:var(--line2);background:var(--card2)}
+.cbtn.on i{opacity:1}
+.seg{display:flex;gap:2px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:3px;margin:10px 0 2px}
+.seg button{
+  flex:1;border:0;background:none;color:var(--dim);padding:9px 0;border-radius:9px;font-size:12.5px;font-weight:540;
+  min-height:38px;transition:.2s;
+}
+.seg button.on{background:var(--card3);color:var(--txt)}
+body.light .seg button.on{background:#fff;box-shadow:0 1px 3px rgba(16,24,32,.1)}
+.nearbox{border:1px solid var(--line);border-radius:var(--r);padding:14px 15px;margin:14px 0;background:var(--card)}
+.nearhead{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--dim);margin-bottom:11px}
+.nearhead .dot{width:5px;height:5px;border-radius:50%;background:var(--green)}
+.nearhead button{margin-left:auto;font-size:11px;color:var(--ice);background:none;border:0;padding:4px}
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.qgrid a{
+  display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 2px;border-radius:11px;
+  background:var(--bg2);border:1px solid transparent;color:var(--txt2);font-size:10.5px;
+}
+.qgrid a:active{border-color:var(--line2)}
+.qgrid a span{font-size:15px;line-height:1}
+.poi{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:9px 0;background:var(--card)}
+.poi .ph{display:flex;align-items:flex-start;gap:10px}
+.poi .nm{font-size:14.5px;font-weight:620;letter-spacing:-.2px;line-height:1.4}
+.poi .jp{font-size:11px;color:var(--dim2);margin-top:3px;letter-spacing:.02em;border:0;padding:0}
+.poi .ds{font-size:12.6px;color:var(--dim);line-height:1.65;margin-top:8px}
+.poi .acts{display:flex;gap:7px;margin-top:12px}
+.mini{
+  display:inline-flex;align-items:center;gap:5px;min-height:31px;padding:5px 11px;border-radius:999px;
+  font-size:11.5px;color:var(--txt2);border:1px solid var(--line);background:transparent;
+}
+.mini:active{color:var(--ice);border-color:var(--ice)}
+.mini.yt:active{color:var(--red);border-color:var(--red)}
+.mini svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.8}
+.mini svg.f{fill:currentColor;stroke:none}
+.tag{font-size:9.5px;padding:2px 6px;border-radius:5px;background:transparent;color:var(--dim2);border:1px solid var(--line);margin-left:auto;flex:0 0 auto;letter-spacing:.04em}
+.searchbox{display:flex;gap:7px;margin-top:11px}
+.searchbox input{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:13.5px}
+.searchbox input:focus{outline:none;border-color:var(--ice)}
+.searchbox button{
+  flex:0 0 auto;padding:0 16px;border-radius:11px;border:1px solid var(--line2);
+  background:transparent;color:var(--txt);font-size:12.5px;min-height:40px;
+}
+
+/* ── signage ── */
+.signstrip{display:flex;gap:7px;overflow-x:auto;padding:2px 0 4px;margin:12px -18px 0;padding-left:18px;padding-right:18px;scrollbar-width:none}
+.signstrip::-webkit-scrollbar{display:none}
+.sign{flex:0 0 auto;width:54px;text-align:center}
+.sign .plate{
+  height:48px;border-radius:9px;display:grid;place-items:center;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 14px -10px rgba(0,0,0,.9);
+}
+.sign .plate svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sign .lb{font-size:9px;color:var(--dim2);margin-top:6px;letter-spacing:.02em;line-height:1.25}
+.sign .lb b{display:block;color:var(--txt2);font-size:10px;font-weight:600;letter-spacing:0}
+.signstrip.in{margin:12px 0 0;padding-left:0;padding-right:0}
+
+/* ── hub ── */
+.hub{border:1px solid var(--line);border-radius:var(--r2);background:var(--card);padding:15px 16px;margin-top:12px}
+.hub .hh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.hub .hh b{font-size:13.5px;font-weight:640;letter-spacing:-.1px}
+.hub .hj{font-size:10px;color:var(--dim2);letter-spacing:.08em}
+.hub ul{margin:9px 0 0;padding-left:15px;font-size:12.5px;color:var(--txt2);line-height:1.8}
+.hub ul li{margin:2px 0}
+.hub .tm{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--amber);margin-top:9px;font-variant-numeric:tabular-nums}
+
+/* ── budget / flight controls ── */
+.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-top:12px}
+.stepper button{width:46px;height:46px;background:var(--card2);border:0;color:var(--txt);font-size:17px;line-height:1}
+.stepper button:active{background:var(--card3)}
+.stepper input{
+  flex:1;min-width:0;border:0;background:transparent;text-align:center;font-size:17px;font-weight:650;
+  padding:11px 4px;font-variant-numeric:tabular-nums;color:var(--txt);
+}
+.stepper input:focus{outline:none}
+.presets{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.flt{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.flt div{min-width:0}
+.flt label{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--dim2);margin-bottom:5px;font-weight:600}
+.flt input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:13.5px;color:var(--txt)}
+.flt input:focus{outline:none;border-color:var(--ice)}
+
+/* ── nav ── */
+nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(6,1fr);
+  background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+  border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+nav button{
+  background:none;border:0;color:var(--dim2);display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:5px 0 3px;min-height:48px;font-size:9.5px;letter-spacing:.02em;position:relative;
+}
+nav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--txt)}
+nav button.on:after{
+  content:"";position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);
+  width:16px;height:2px;border-radius:2px;background:var(--ice);
+}
+#toast{
+  position:fixed;left:50%;bottom:calc(94px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+  background:var(--card3);border:1px solid var(--line2);color:var(--txt);font-size:12px;
+  padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.24s;z-index:60;max-width:86vw;text-align:center;
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media(min-width:600px){.h1{font-size:35px}.hero .d{font-size:38px}}
+
+/* ══════════ v5 打磨 ══════════ */
+.flt input,.searchbox input,.srow .sin{font-size:16px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+::selection{background:color-mix(in srgb,var(--ice) 26%,transparent)}
+#sbtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}
+.srow{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.srow .sd{flex:0 0 38px;font-size:11.5px;color:var(--dim2);font-variant-numeric:tabular-nums;background:none;border:0;padding:0;text-align:left}
+.srow .sc{flex:1;min-width:0;font-size:12.8px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .sc i{display:block;font-style:normal;font-size:10.5px;color:var(--dim2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .sin{flex:0 0 78px;width:78px;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:7px 8px;text-align:right;font-variant-numeric:tabular-nums;color:var(--txt)}
+.srow .sin:focus{outline:none;border-color:var(--ice)}
+.srow .sa{flex:0 0 62px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:12.5px;color:var(--txt2)}
+.spent-hint{font-size:11px;color:var(--dim2);margin-top:8px}
+#search{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 16px 0}
+.sbar{display:flex;gap:6px;align-items:center}
+.sbar input{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--txt);font-size:16px}
+.sbar input:focus{outline:none;border-color:var(--ice)}
+.sbar button{background:none;border:0;color:var(--ice);font-size:13.5px;padding:8px 6px}
+.sres{flex:1;overflow-y:auto;margin-top:6px;padding-bottom:40px;-webkit-overflow-scrolling:touch}
+.hit{display:flex;width:100%;text-align:left;gap:10px;align-items:baseline;padding:13px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--txt)}
+.hit:active{background:var(--card2)}
+.hit .ht{flex:1;min-width:0;font-size:13.8px;line-height:1.45}
+.hit .hs{display:block;font-size:11px;color:var(--dim2);margin-top:2px;line-height:1.4}
+.hit .hk{flex:0 0 auto;font-size:9px;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.sempty{color:var(--dim2);font-size:12.5px;padding:30px 2px;text-align:center;line-height:1.9}
+.msep{display:flex;align-items:center;gap:10px;margin:24px 0 9px;font-size:10.5px;letter-spacing:.2em;color:var(--dim2);font-weight:600}
+.msep:after{content:"";flex:1;height:1px;background:var(--line)}
+.qline{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+</head>
+<body>
+<header>
+  <button id="back" class="hbtn" hidden aria-label="返回">‹</button>
+  <div class="hwrap"><div id="hdt">今天</div><div id="hds">—</div></div>
+  <button id="sbtn" class="hbtn" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8l4.4 4.4"/></svg></button>
+  <button id="theme" class="hbtn" aria-label="切换日夜">◐</button>
+</header>
+<main>
+  <section id="v-today" data-view="today" class="on"></section>
+  <section id="v-days" data-view="days"></section>
+  <section id="v-explore" data-view="explore"></section>
+  <section id="v-todo" data-view="todo"></section>
+  <section id="v-tel" data-view="tel"></section>
+  <section id="v-more" data-view="more"></section>
+</main>
+<nav>
+  <button data-v="today" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="5.6" width="16" height="14.9" rx="3.6"/><path d="M4 9.8h16M8.2 3.6v2.6M15.8 3.6v2.6"/><circle cx="12" cy="14.4" r="1.4" fill="currentColor" stroke="none"/></svg><span>今天</span></button>
+  <button data-v="days"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h9"/></svg><span>行程</span></button>
+  <button data-v="explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M14.9 9.1l-1.7 4.4-4.1 1.6 1.6-4.3z"/></svg><span>探索</span></button>
+  <button data-v="todo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 12.3l2.5 2.4 4.7-5"/></svg><span>待办</span></button>
+  <button data-v="tel"><svg viewBox="0 0 24 24"><path d="M5 4.6h3.1l1.6 3.9-2 1.4a11 11 0 0 0 5.4 5.3l1.4-2 3.9 1.6V18c0 1-.8 1.8-1.8 1.7C9.7 19.1 5 14.4 4.4 6.4 4.3 5.4 5 4.6 5 4.6z"/></svg><span>电话</span></button>
+  <button data-v="more"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>更多</span></button>
+</nav>
+<div id="toast"></div>
+<div id="search" hidden>
+  <div class="sbar">
+    <input id="sq" type="search" placeholder="搜：青荷 / 渡轮 / 味噌 / 0176" autocomplete="off" autocorrect="off" spellcheck="false">
+    <button id="sclose">取消</button>
+  </div>
+  <div class="sres" id="sres"></div>
+</div>
+<script>
+const DATA = {
+meta:{start:'2027-01-20',end:'2027-02-07',rate:4.24354,ver:'2026-11-10'},
+days:[
+{n:1,date:'2027-01-20',wd:'周三',city:'函馆',stay:'Pension Jokura',bf:false,cash:3000,k:'NH968 02:35 · 函馆 11:05',
+ items:[
+  ['02:35','NH968 浦东 T2 → 羽田 T3','1/19 晚 23:30 前到浦东机场（值机 60 分钟前关闭）；飞行 2 小时 40 分',0],
+  ['06:15','羽田转机 3 小时 30 分：T3 → T2','入国審査 → 手荷物受取 → 税関 → 免费循环巴士 10 分钟到 T2 → 国内线再托运',3],
+  ['09:45','NH553 羽田 T2 → 函馆','飞行 1 小时 20 分，11:05 落地函馆机场',0],
+  ['11:40','机场巴士 → 函馆站前','约 20 分钟 ¥500；12:10 前后到酒店寄行李',0],
+  ['下午','入住 Pension Jokura','15:00 才能进房；早到就先去朝市 / 元町方向走走',0],
+  ['傍晚','函馆山夜景','今天时间充裕，日落前 30 分钟到索道口；缆车末班约 20:50',0]],
+ warn:'<b>这张票不能改签也不能退</b>：1/19 晚 23:30 前必须到浦东（值机 01:35 关闭，别赌）。羽田 3h30 转机含 T3→T2 换楼，别在免税店磨太久。'},
+{n:2,date:'2027-01-21',wd:'周四',city:'函馆',stay:'Pension Jokura',bf:false,cash:6500,k:'五棱郭 · 元町 · 金森',
+ items:[
+  ['上午','五棱郭塔 → 五棱郭公园','先上塔再逛公园，上午人少；塔 ¥900',0],
+  ['下午','元町教会区','市电约 ¥600',0],
+  ['傍晚','金森红砖仓库','',0]],
+ warn:''},
+{n:3,date:'2027-01-22',wd:'周五',city:'函馆',stay:'Pension Jokura',bf:false,cash:5500,k:'大沼公园 或 市区',
+ items:[
+  ['上午','大沼公园（天气好）','JR 约 25–30 分，往返约 ¥1,000',0],
+  ['备选','市区购物 / 温泉','雪大就改市区，不必硬去',0]],
+ warn:''},
+{n:4,date:'2027-01-23',wd:'周六',city:'函馆 → 青森',stay:'Richmond Hotel Aomori',bf:false,cash:9000,k:'渡轮 07:40 · 广田神社',
+ items:[
+  ['06:20','从酒店出发','前一天 23:00 查次日欠航预报',1],
+  ['07:40','渡轮 函馆 → 青森','11:20 到青森港；¥2,800',0],
+  ['中午','入住 Richmond Hotel Aomori','青森市内巴士约 ¥300',0],
+  ['下午','广田神社','',0]],
+ warn:'<b>欠航怎么办</b>：改新干线 新函馆北斗 → 新青森（约 1 小时），下午仍可到青森；广田神社顺延到 1/24 上午。'},
+{n:5,date:'2027-01-24',wd:'周日',city:'青森',stay:'Richmond Hotel Aomori',bf:false,cash:6500,k:'鱼菜中心 · 睡魔之家',
+ items:[
+  ['早上','青森鱼菜中心 · のっけ丼','当早午餐 ¥1,500；周二定休，周日正好避开',0],
+  ['下午','睡魔之家 / ASPAM / 港区','睡魔之家 ¥600',0]],
+ warn:'如果 1/23 广田神社顺延到今天：上午先去神社，鱼菜中心改 1/25 早上（周一开）。'},
+{n:6,date:'2027-01-25',wd:'周一',city:'青森',stay:'Richmond Hotel Aomori',bf:false,cash:9000,k:'暖炉列车 往返',
+ items:[
+  ['上午','青森 → 五所川原','JR 约 1 小时（川部换乘），¥1,000',0],
+  ['—','暖炉列车：津轻五所川原 → 津轻中里 往返','自由席先到先得，提前 20 分钟到津轻五所川原；暖炉列车 + 津轻铁道约 ¥2,000',0],
+  ['傍晚','回青森','',0]],
+ warn:'2026–27 冬季时刻表通常 11–12 月才公布，12 月再锁班次，别照着旧时刻表去。'},
+{n:7,date:'2027-01-26',wd:'周二',city:'青森',stay:'Richmond Hotel Aomori',bf:false,cash:10000,k:'八甲田树冰 · 酸汤温泉',
+ items:[
+  ['09:00','八甲田缆车（首班）','八甲田巴士 ¥2,300；缆车 ¥2,200',0],
+  ['—','山顶雪鞋回廊 30–40 分钟','',0],
+  ['下午','酸汤温泉 日归入浴','约 ¥1,000',0]],
+ warn:'<b>强风停运</b>：改 1/27。当天早上先看缆车运行与山顶风况，再决定出不出门。'},
+{n:8,date:'2027-01-27',wd:'周三',city:'青森',stay:'Richmond Hotel Aomori',bf:false,cash:6500,k:'县立美术馆 · 三内丸山',
+ items:[
+  ['上午','青森县立美术馆','アレコ壁画；市内巴士 ¥700；门票 ¥500',1],
+  ['下午','三内丸山遗迹','同方向巴士；¥400；周三开（周一休）',1],
+  ['备选','浅虫温泉','不想跑就泡温泉',1]],
+ warn:'如果 1/26 八甲田停运：今天改成八甲田，美术馆顺延或放弃——树冰优先级更高。'},
+{n:9,date:'2027-01-28',wd:'周四',city:'青森 → 弘前',stay:'Toyoko Inn Hirosaki Ekimae',bf:true,cash:7500,k:'转场 · 寄大箱',
+ items:[
+  ['上午','青森整理 / 市区','',0],
+  ['—','青森 → 弘前','JR ¥700',0],
+  ['下午','弘前城公园 / 市区散步','天守内部冬季闭馆；本丸区域 ¥500',1],
+  ['★','把大箱用宅急便寄到 2/1 的十和田 Route-Inn','ヤマト；只带 2 晚小包去青荷；宅急便可刷卡',2]],
+ warn:'当天没寄出去：2/1 你会在十和田拖着大箱子走雪路。寄完立刻确认到达日写的是 2/1。'},
+{n:10,date:'2027-01-29',wd:'周五',city:'弘前 → 黑石 → 青荷',stay:'青荷温泉',bf:true,cash:3000,k:'进山 · 冬季送迎',
+ items:[
+  ['—','按送迎时刻倒推出发','送迎 15:00 从黑石发 → 13:50 从弘前走；送迎 14:00 → 12:50 必须出发',1],
+  ['—','弘前 → 黑石','JR 约 ¥500',0],
+  ['—','青荷温泉冬季送迎进山','送迎 ¥1,000；入汤税 ¥150；房费刷 Visa ¥34,100',0],
+  ['晚上','炉边晚餐','',0]],
+ warn:'送迎时刻没确认就别把弘前出发时间定死——这是全程唯一可能让你在山下干等两小时的点。'},
+{n:11,date:'2027-01-30',wd:'周六',city:'青荷温泉',stay:'青荷温泉',bf:true,cash:1000,k:'全天泡汤',
+ items:[
+  ['全天','泡汤、雪景、炉边晚餐','秘汤主菜，不需要再加别的节目',0]],
+ warn:'<b>无电、无 Wi-Fi、无 ATM</b>；汤屋以混浴为主，介意就先问旅馆；头灯和充电宝今晚才有用。'},
+{n:12,date:'2027-01-31',wd:'周日',city:'青荷 → 弘前',stay:'Toyoko Inn Hirosaki Ekimae',bf:true,cash:5500,k:'出山 · 回弘前',
+ items:[
+  ['午后','离开青荷 → 黑石 → 弘前','回程送迎同样要预约；送迎 ¥1,000，黑石→弘前 ¥500',0]],
+ warn:'回程送迎漏订 = 困在山里。1/29 入住当天就把它一起订掉。'},
+{n:13,date:'2027-02-01',wd:'周一',city:'弘前 → 十和田',stay:'Hotel Route-Inn Towada',bf:true,cash:9000,k:'转场 · 三番街',
+ items:[
+  ['早餐后','弘前 → 新青森','奥羽本线约 45 分，¥700',0],
+  ['—','新青森 → 七户十和田','新干线 25 分，¥1,700',0],
+  ['—','七户十和田 → 十和田市','十铁巴士 40 分，¥700',0],
+  ['15:00','入住 Route-Inn','15:00 才能入住，早到先寄行李',0],
+  ['晚上','三番街','周一不少店休，挑开门的',0]],
+ warn:'美术馆周一休，今天不排景点；新干线指定席乘车日 1 个月前开售。'},
+{n:14,date:'2027-02-02',wd:'周二',city:'十和田',stay:'Hotel Route-Inn Towada',bf:true,cash:11500,k:'奥入濑雪鞋 · 核心日',core:true,
+ items:[
+  ['08:40','十和田市中央巴士案内所 → 烧山方向','十铁巴士 30–55 分，¥700–800',0],
+  ['09:15','奥入濑溪流馆集合','集合点选溪流馆，不要选野外的 OIRASE BASE',0],
+  ['09:30','溪流馆周边 90 分钟雪鞋','¥3,500（单人 ¥4,500）；先电话 0176-27-0499 确认本赛季是否继续',3],
+  ['11:15','溪流馆见学 + 喫茶','3D 模型 / 免费区',0],
+  ['12:30','巴士回市区','班次不合就叫出租车约 ¥9,500，仍在预算内',0],
+  ['14:00','官厅街通雕塑散步 + 三番街','免费',0],
+  ['18:00','十和田温泉 / 酒店大浴场','约 ¥500',0]],
+ warn:'<b>风雪取消</b>：改 2/3 上午场 9:20–11:50，下午 12:40 出发进湖。暴雪天不要自己往封闭区间走。'},
+{n:15,date:'2027-02-03',wd:'周三',city:'十和田',stay:'Hotel Route-Inn Towada',bf:true,cash:10500,k:'十和田湖 · 巴士团',
+ items:[
+  ['12:30','午餐','三番街 / 便利店便当',0],
+  ['13:05','十和田市现代美术馆前上车（冰瀑白天巴士团）','¥3,300–4,400；先打 0176-24-3006 确认周二、周三是否发车',3],
+  ['13:20','溪流馆 → 马门岩 → 玉帘瀑布 → 子ノ口 → 白丝瀑布 → 石ケ户の瀬','含在团费；子ノ口是十和田湖出水口，不是休屋',0],
+  ['17:00','回美术馆前，步行回酒店','',0]],
+ warn:'接驳巴士白天班没确认 = 方案 B 作废，休屋去不了（冬季无公交，出租车单程 ¥18,500）。'},
+{n:16,date:'2027-02-04',wd:'周四',city:'十和田 → 青森 → 函馆',stay:'La&#39;gent Stay Hakodate Ekimae',bf:true,cash:8500,k:'渡轮 14:20 · 回函馆',
+ items:[
+  ['早餐','尽早退房，上午不排景点','',1],
+  ['10:30','出发 → 12:45 青森港','十铁 ¥700 + 青森市内 ¥300',1],
+  ['13:50','登船截止','',0],
+  ['14:20','渡轮 青森 → 函馆','18:00 到函馆；¥2,800',0],
+  ['18:30','入住 La&#39;gent Stay','函馆站前，有天然温泉大浴场，作旅程收尾',0]],
+ warn:'<b>欠航怎么办</b>：青森 → 新青森 → 新函馆北斗 → 函馆，约 2 小时 30 分。宁可早到港，别排上午景点。'},
+{n:17,date:'2027-02-05',wd:'周五',city:'函馆',stay:'La&#39;gent Stay Hakodate Ekimae',bf:true,cash:9600,k:'函馆朝市 · 元町',
+ items:[
+  ['早上','函馆朝市','¥2,500；海胆饭 ¥4,500',0],
+  ['下午','元町 / 金森红砖仓库','市电 ¥600',0]],
+ warn:''},
+{n:18,date:'2027-02-06',wd:'周六',city:'函馆',stay:'La&#39;gent Stay Hakodate Ekimae',bf:true,cash:7000,k:'夜景补位 · 收尾',
+ items:[
+  ['16:00','函馆山夜景（补位）','周六人多，16:00 上山排队短；缆车 ¥1,800',1],
+  ['—','自由购物 / 温泉收尾','伴手礼预算 ¥8,000',0]],
+ warn:'这是夜景最后一次机会。16:00 之后人流上来，宁早不晚。'},
+{n:19,date:'2027-02-07',wd:'周日',city:'函馆 → 上海',stay:'—',bf:true,cash:1000,k:'NH556 14:50 · 浦东 01:15',
+ items:[
+  ['09:00','早餐 · 从容退房','行李寄前台，再去朝市 / 站前最后逛一圈',0],
+  ['12:20','回酒店取行李 → 函馆站前','',0],
+  ['12:50','机场巴士 → 函馆机场','约 20 分钟；13:15 到机场，14:50 起飞',0],
+  ['14:50','NH556 函馆 → 羽田 T2','飞行 1 小时 30 分，16:20 落地',0],
+  ['16:20','羽田转机 6 小时 20 分','行李直挂到浦东；出关去品川吃一顿也来得及（京急 15–20 分）',3],
+  ['22:40','NH967 羽田 → 浦东 T2','飞行 3 小时 35 分，2/8 01:15 落地上海',0]],
+ warn:'2/7 这一天基本在路上：22:40 才起飞，到浦东是 <b>2/8 凌晨 01:15</b>。回程两段不能改签，羽田别逛过头。'}
+],
+todos:[
+{id:'t2',t:'2/4 青森→函馆 渡轮',m:'14:20 → 18:00；2026/11/4 09:00 已开放，现在就能订',p:1},
+{id:'t1',t:'1/23 函馆→青森 渡轮',m:'07:40 → 11:20；2026/10/23 已开放；同时把新干线备份班次截图',p:1},
+{id:'t3',t:'2/2 FORESTON 氷瀑さんぽ（下午场）',m:'13:10 奥入濑溪流馆集合；2 人起 ¥8,250/人，单人 ¥11,000',p:1},
+{id:'t4',t:'2/2 90 分钟雪鞋 · 本赛季是否继续',m:'0176-27-0499；¥3,500（单人 ¥4,500）',p:0},
+{id:'t5',t:'2/3 TOWADA TRAVEL 冰瀑巴士团',m:'0176-24-3006，问周二、周三是否发车——方案 A 成立的前提',p:0},
+{id:'t6',t:'青荷温泉 1/29、1/31 送迎时刻',m:'0172-54-8588；决定了 1/29 从弘前几点走',p:0},
+{id:'t7',t:'2/1 弘前→十和田 新干线指定席',m:'乘车日 1 个月前开售；普通 JR 不用预约',p:0},
+{id:'t8',t:'暖炉列车 / 八甲田缆车 冬季时刻',m:'2026–27 时刻表通常 11–12 月公布，12 月再锁',p:0},
+{id:'t9',t:'接驳巴士 2/2–2/3 白天班',m:'预约页选日期看班次；有白天班方案 B 才成立',p:0},
+{id:'t10',t:'1/28 宅急便 大箱寄十和田',m:'确认受理所、到达日 2/1，以及能否刷卡',p:0},
+{id:'t11',t:'出发前 24 小时：三件事一起看',m:'天气预报 / 缆车运行 / 渡轮欠航预报',p:0},
+{id:'t12',t:'住宿确认单改成「1 名」',m:'7 段都已预订；若确认单写 2 名，出发前联系酒店改人数',p:1}
+],
+money:[
+['2027-01-20','函馆（抵）',3000,'机场→市区巴士 500；晚餐；水'],
+['2027-01-21','函馆',6500,'市电 600；五棱郭塔 900；咖啡 800；零食 800'],
+['2027-01-22','函馆',5500,'大沼 JR 往返 1,000；咖啡 / 零食'],
+['2027-01-23','函馆→青森（渡轮）',9000,'渡轮 2,800；青森市内 300；广田神社'],
+['2027-01-24','青森',6500,'のっけ丼 1,500（当早午餐）；睡魔之家 600'],
+['2027-01-25','青森→五所川原（暖炉列车）',9000,'JR 1,000；暖炉列车 + 津轻铁道 2,000'],
+['2027-01-26','青森→八甲田→酸汤',10000,'八甲田巴士 2,300；缆车 2,200；酸汤 1,000'],
+['2027-01-27','青森',6500,'市内巴士 700；县立美术馆 500；三内丸山 400'],
+['2027-01-28','青森→弘前',7500,'JR 700；弘前城 500；宅急便可刷卡'],
+['2027-01-29','弘前→黑石→青荷',3000,'黑石 JR 500；送迎 1,000；入汤税 150；房费刷 Visa 34,100'],
+['2027-01-30','青荷温泉',1000,'无电、无 Wi-Fi、无 ATM；小卖部 / 入汤税'],
+['2027-01-31','青荷→弘前',5500,'送迎 1,000；黑石→弘前 500'],
+['2027-02-01','弘前→十和田',9000,'JR 700；新干线 1,700；十铁巴士 700'],
+['2027-02-02','十和田（奥入濑雪鞋）',11500,'十铁 1,500；雪鞋 3,500；十和田温泉 500；便当 800'],
+['2027-02-03','十和田（湖 / 巴士团）',10500,'冰瀑巴士团 4,000；现代美术馆 1,800'],
+['2027-02-04','十和田→青森→函馆（渡轮）',8500,'十铁 700；青森巴士 300；渡轮 2,800'],
+['2027-02-05','函馆（朝市）',9600,'函馆朝市 2,500；海胆饭 4,500；市电 600'],
+['2027-02-06','函馆',7000,'函馆山缆车 1,800；伴手礼 / 购物'],
+['2027-02-07','函馆→上海',1000,'机场巴士 500；水 / 零食']
+],
+calls:[
+['FORESTON','奥入濑雪鞋 / 冰瀑 / 私人团','080-6033-2510','+818060332510','tour@foreston-oirase.com'],
+['FORESTON 雪鞋预约','90 分钟雪鞋确认（本赛季 / 价格）','0176-27-0499','+81176270499',''],
+['TOWADA TRAVEL','冰瀑巴士团 / 接驳巴士','0176-24-3006','+81176243006',''],
+['青荷温泉','送迎 / 住宿','0172-54-8588','+81172548588',''],
+['遊部屋十和田','十和田湖向导','080-1817-0310','+818018170310','asobeyah.towada@gmail.com'],
+['青森出租车 十和田营业所','定额出租车（市区⇔休屋）','0176-23-5155','+81176235155',''],
+['十和田出租车','市区出租车','0176-23-3155','+81176233155',''],
+['三本木出租车','备用出租车','0176-23-7155','+81176237155',''],
+['十和田湖冬物语事务局','活动咨询','0176-75-1531','+81176751531','']
+],
+transit:[
+{h:'两趟渡轮',s:'全程只有这两趟，两趟都可能停航',rows:[
+ ['1/23 函馆 → 青森','07:40 → 11:20　¥2,800　06:20 出酒店'],
+ ['1/23 欠航','新干线 新函馆北斗 → 新青森，约 1 小时；广田神社顺延 1/24'],
+ ['2/4 青森 → 函馆','14:20 → 18:00　¥2,800　10:30 出发，13:50 前登船'],
+ ['2/4 欠航','青森 → 新青森 → 新函馆北斗 → 函馆，约 2 小时 30 分']]},
+{h:'转场日（都有 JR / 新干线兜底）',s:'时刻以 12 月公布的冬季表为准',rows:[
+ ['1/28 青森 → 弘前','奥羽本线　¥700'],
+ ['1/29 弘前 → 黑石','JR 约 ¥500，接青荷送迎'],
+ ['1/31 黑石 → 弘前','JR 约 ¥500'],
+ ['2/1 弘前 → 新青森','奥羽本线约 45 分　¥700'],
+ ['2/1 新青森 → 七户十和田','新干线 25 分　¥1,700'],
+ ['2/1 七户十和田 → 十和田市','十铁巴士 40 分　¥700']]},
+{h:'2/2 十和田 ⇄ 烧山（奥入濑）',s:'一天只有数班，回程班次是这里唯一的风险',rows:[
+ ['去 08:40','十和田市中央巴士案内所 → 烧山方向，30–55 分　¥700–800'],
+ ['回 12:30','巴士回市区；班次不合就叫出租车约 ¥9,500'],
+ ['出租车','市区 ⇄ 烧山 ¥9,500–10,500 / 单程']]},
+{h:'2/3 十和田湖',s:'硬约束：休屋冬季没有公共交通回市区',rows:[
+ ['巴士团 13:05','十和田市现代美术馆前上车　¥3,300–4,400　17:00 回'],
+ ['接驳巴士','市区 ⇄ 休屋　¥1,650/人（要先确认白天有班）'],
+ ['出租车','市区 ⇄ 休屋　冬季定额 ¥18,500 / 单程'],
+ ['包车一天','估 ¥35,000–45,000，需电话确认']]}
+],
+flags:[
+'<b>2/2 有两个说法，要统一</b>：速查表和预订时间轴让你订「氷瀑さんぽ 下午场」（13:10 集合，单人 ¥11,000），方案 A 的时间表用的却是「90 分钟雪鞋」（09:30–11:00，单人 ¥4,500）。差 ¥6,500，出发前定死一个，别两边都订。',
+'<b>2/2 雪鞋的价格</b>：预算表记的是 ¥3,500，那是双人价。单人 ¥4,500 —— 2/2 当天额度要 +¥1,000。',
+'<b>氷瀑さんぽ 2 人起</b>：单人 ¥11,000，不是 ¥8,250。方案 B、C 的单人成本明显上升；方案 A（巴士团 + 90 分钟雪鞋）不受影响。',
+'<b>出租车按车计价</b>：市区⇔休屋 ¥18,500 是一车价，一个人坐也是这个数，别按「单人半价」估。',
+'<b>住宿人数</b>：7 段都已预订。若确认单写的是 2 名，出发前联系酒店改成 1 名（日本酒店按人数计价，到店改可能加收）。'
+],
+gear:[
+{g:'穿着（已定）',items:[
+ '优衣库 HEATTECH 高保暖（上身底层）',
+ '迪卡侬 Trek100 无帽版（中层，主要活动层）',
+ '迪卡侬 MH500 冲锋衣（防风雪外层，通常一件够）',
+ '凯乐石 6000GT（等车、拍照、湖边、静态低温时加）',
+ '拓路者六扇门 Cordura 加绒裤',
+ '巍德 N53-2（冬季主鞋，保持干燥和脚趾活动空间）',
+ '羊毛袜 2–3 双（别过厚，鞋内会挤）',
+ '手套 / 围巾或 Buff / 羊毛帽']},
+{g:'建议补 / 随身',items:[
+ '轻量防水外裤',
+ '轻量冰爪（N53-2 的防滑底不能替代）',
+ '防雪套',
+ '充电宝（青荷温泉无电）',
+ '头灯（青荷走廊与洗手间照明很暗）',
+ '保温杯、暖宝宝',
+ '墨镜（雪面反光强）、手套两副（湿了可换）',
+ '现金 1 万日元（烧山、湖畔部分店只收现金）',
+ 'Google 翻訳 日语离线包',
+ '截图：预约确认页、集合点地图、酒店地址']},
+{g:'租赁 / 现场',items:[
+ '雪鞋：含在团费（FORESTON 所有雪鞋团均含）',
+ '雪靴：¥500–550/双，数量有限，预约时说明尺码',
+ '冰爪：自备',
+ '手套 / 毛帽：团里可借，自己的更合手']}
+],
+lang:[
+['写真を撮ってもいいですか','可以拍照吗？'],
+['トイレはどこですか','厕所在哪里？'],
+['休憩をお願いします','请休息一下。'],
+['集合時間は何時ですか','集合是几点？'],
+['タクシーを呼んでください','请帮我叫出租车。']
+],
+links:[
+['FORESTON 冬季一覧','https://foreston.jp/tour/type/winter-season/'],
+['氷瀑さんぽ','https://foreston.jp/tour/frozenwaterfall/'],
+['雪の奥入瀬さんぽ','https://foreston.jp/tour/snow-walk/'],
+['TOWADA TRAVEL 冰瀑巴士','https://frozen-oirase.com/'],
+['青森出租车 定额出租车','https://hk-grp.or.jp/publics/index/1285/'],
+['奥入濑溪流馆（十和田市）','https://www.city.towada.lg.jp/kanko/spot/2021-0401-0830-001.html'],
+['十和田湖冬物语','http://towadako-winter.com/'],
+['遊部屋十和田 冬季内容','http://www.towada-guide.com/?page_id=1103']
+],
+timeline:[
+['现在','订 1/23 渡轮；订 FORESTON 2/2 下午场（集合点选溪流馆）'],
+['11/4 起','订 2/4 渡轮；新干线备份班次截图存好'],
+['11 月内','问青荷温泉 1/29、1/31 送迎时刻，再定 1/29 出发时间'],
+['12 月','拿暖炉列车、八甲田缆车冬季时刻；订 2/1 新干线指定席'],
+['出发前 1 月','确认三件事：巴士团发车 / 雪鞋是否继续 / 接驳巴士白天班']
+]
+};
+/* ================= 基础 ================= */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.prototype.slice.call(r.querySelectorAll(s));
+const pad=n=>String(n).padStart(2,'0');
+const parse=s=>{const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);};
+const isoOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const QD=(function(){try{return new URLSearchParams(location.search).get('d')||'';}catch(e){return '';}})();
+const TODAY=/^\d{4}-\d{2}-\d{2}$/.test(QD)?QD:isoOf(new Date());
+const offset=Math.round((parse(DATA.meta.start)-parse(TODAY))/864e5);
+const R=DATA.meta.rate/100;
+const K={todo:'aomori.todo.v1',gear:'aomori.gear.v1',theme:'aomori.theme.v1',city:'aomori.city.v1',cash:'aomori.cash.v2',flt:'aomori.flight.v1',spend:'aomori.spend.v1'};
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+};
+const md=s=>{const p=s.split('-');return Number(p[1])+'/'+Number(p[2]);};
+const num=n=>n.toLocaleString('en-US');
+const digits=s=>String(s==null?'':s).replace(/[^0-9.]/g,'');
+const spendMap=()=>store.get(K.spend,{});
+function spendOf(date){const v=parseFloat(digits(spendMap()[date]));return isFinite(v)?v:0;}
+function spendSum(){const m=spendMap();let s=0;Object.keys(m).forEach(k=>{const v=parseFloat(digits(m[k]));if(isFinite(v))s+=v;});return s;}
+const openDays=new Set();
+let GEO=null, exTab='poi', sub=null, VIEW='today';
+
+/* ================= 城市 ================= */
+const CITY={
+ '函馆':{id:'hakodate',cn:'函馆',jp:'函館',c:'#8ab4ff',when:'1/20–1/23 · 2/4–2/7'},
+ '青森':{id:'aomori',cn:'青森',jp:'青森',c:'#e2aa62',when:'1/23–1/28'},
+ '弘前':{id:'hirosaki',cn:'弘前',jp:'弘前',c:'#e896a8',when:'1/28–1/29 · 1/31–2/1'},
+ '青荷':{id:'aoni',cn:'青荷',jp:'青荷',c:'#b6a3f0',when:'1/29–1/31'},
+ '黑石':{id:'aoni',cn:'黑石·青荷',jp:'黒石',c:'#b6a3f0',when:'1/29 · 1/31'},
+ '十和田':{id:'towada',cn:'十和田',jp:'十和田',c:'#7fd0a6',when:'2/1–2/4'}
+};
+const CITYLIST=['hakodate','aomori','hirosaki','aoni','towada'];
+function cityCn(id){for(const k in CITY)if(CITY[k].id===id)return CITY[k];return CITY['函馆'];}
+function cityOfDay(d){
+  const parts=d.city.split('→').map(s=>s.trim());
+  const last=parts[parts.length-1];
+  return CITY[last]?CITY[last]:(CITY[parts[0]]||CITY['函馆']);
+}
+function currentCity(){const d=DATA.days.find(x=>x.date===TODAY);return d?cityOfDay(d):CITY['函馆'];}
+
+/* ================= 地图 / 视频 ================= */
+const mapsQ=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+function mapsNear(q,cityJp){
+  if(GEO)return 'https://www.google.com/maps/search/'+encodeURIComponent(q)+'/@'+GEO.lat+','+GEO.lng+',14z';
+  return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' '+cityJp);
+}
+const ytQ=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const PIN='<svg viewBox="0 0 24 24"><path d="M12 21s7-5.8 7-11a7 7 0 1 0-14 0c0 5.2 7 11 7 11z"/><circle cx="12" cy="9.8" r="2.6"/></svg>';
+const YTI='<svg class="f" viewBox="0 0 24 24"><path d="M8.5 5.5v13L19 12z"/></svg>';
+
+const PLACES=[
+ ['十和田市中央巴士案内所','十和田市中央バス案内所'],['Richmond Hotel Aomori','リッチモンドホテル青森'],
+ ['Pension Jokura','ペンション ジョクラ 函館'],['Toyoko Inn Hirosaki','東横イン弘前駅前'],
+ ['Route-Inn','ホテルルートイン十和田'],['Stay Hakodate','ラジェントステイ函館駅前'],
+ ['十和田市现代美术馆','十和田市現代美術館'],['奥入濑溪流馆','奥入瀬渓流館'],['溪流馆','奥入瀬渓流館'],
+ ['官厅街通','官庁街通り 十和田'],['三番街','三番街 十和田'],['十和田温泉','十和田温泉'],
+ ['青荷温泉','青荷温泉'],['津轻五所川原','津軽五所川原駅'],['津轻中里','津軽中里駅'],
+ ['五所川原','五所川原駅'],['青森鱼菜中心','青森魚菜センター'],['鱼菜中心','青森魚菜センター'],
+ ['睡魔之家','ねぶたの家 ワ・ラッセ'],['广田神社','廣田神社 青森'],['县立美术馆','青森県立美術館'],
+ ['三内丸山','三内丸山遺跡'],['浅虫温泉','浅虫温泉'],['八甲田','八甲田ロープウェー'],
+ ['酸汤温泉','酸ヶ湯温泉'],['五棱郭','五稜郭タワー'],['元町','元町 函館'],['金森','金森赤レンガ倉庫'],
+ ['大沼','大沼公園駅'],['函馆山','函館山ロープウェイ'],['函馆朝市','函館朝市'],['函馆机场','函館空港'],
+ ['青森港','青森港 フェリーターミナル'],['新函馆北斗','新函館北斗駅'],['新青森','新青森駅'],
+ ['七户十和田','七戸十和田駅'],['弘前城','弘前城'],['黑石','黒石駅'],['弘前','弘前駅'],
+ ['青森','青森駅'],['函馆','函館駅'],['十和田','十和田市 官庁街']
+].sort((a,b)=>b[0].length-a[0].length);
+function placeOf(t){for(const p of PLACES){if(t.indexOf(p[0])>=0)return p[1];}return null;}
+function stayQuery(s){
+  if(!s||s==='—')return null;
+  if(/Jokura/.test(s))return 'ペンション ジョクラ 函館';
+  if(/Richmond/.test(s))return 'リッチモンドホテル青森';
+  if(/Toyoko/.test(s))return '東横イン弘前駅前';
+  if(/青荷/.test(s))return '青荷温泉';
+  if(/Route-Inn/.test(s))return 'ホテルルートイン十和田';
+  if(/Stay Hakodate/.test(s))return 'ラジェントステイ函館駅前';
+  return null;
+}
+
+/* ================= 指示牌 ================= */
+const PLANE='M12 2.8c.85 0 1.45 1.1 1.45 2.9v4.6l6.1 3.5v2l-6.1-1.8v3.4l2.1 1.6v1.5l-3.55-1-3.55 1v-1.5l2.1-1.6v-3.4l-6.1 1.8v-2l6.1-3.5V5.7c0-1.8.6-2.9 1.45-2.9z';
+const SIGNS={
+ dep:{jp:'出発',cn:'出发',c:'#1b5aa6',p:'<g transform="rotate(-38 12 12)"><path d="'+PLANE+'"/></g><path d="M3 21h18"/>'},
+ arr:{jp:'到着',cn:'到达',c:'#15684a',p:'<g transform="rotate(38 12 12)"><path d="'+PLANE+'"/></g><path d="M3 21h18"/>'},
+ transfer:{jp:'乗り継ぎ',cn:'转机',c:'#a2661a',p:'<path d="M4 8.5h11l-2.6-2.6M20 15.5H9l2.6 2.6"/>'},
+ gate:{jp:'搭乗口',cn:'登机口',c:'#1b5aa6',p:'<rect x="4" y="3.5" width="9" height="17" rx="1.8"/><circle cx="10.6" cy="12" r="1" fill="currentColor" stroke="none"/><path d="M15.5 12h5.5M18.5 9l3 3-3 3"/>'},
+ baggage:{jp:'手荷物受取',cn:'行李提取',c:'#3d444d',p:'<rect x="4" y="7" width="16" height="12" rx="2.4"/><path d="M9 7V5.3c0-.9.7-1.6 1.6-1.6h2.8c.9 0 1.6.7 1.6 1.6V7M9 19v1.7M15 19v1.7"/>'},
+ customs:{jp:'税関',cn:'海关',c:'#3d444d',p:'<rect x="4" y="7" width="16" height="12" rx="2.4"/><path d="M8.4 12.8l2.5 2.4 4.7-5"/>'},
+ security:{jp:'保安検査',cn:'安检',c:'#3d444d',p:'<rect x="3" y="5.5" width="6" height="13" rx="1.6"/><rect x="11.5" y="9" width="9" height="7.5" rx="1.6"/><path d="M6 5.5v2.6M6 16.4v2.6"/>'},
+ immig:{jp:'入国審査',cn:'入境',c:'#3d444d',p:'<circle cx="9" cy="7.6" r="2.3"/><path d="M4.8 20v-2.7a4.2 4.2 0 0 1 4.2-4.2h0a4.2 4.2 0 0 1 4.2 4.2V20M16 6.5h5M16 11h5M16 15.5h3"/>'},
+ rail:{jp:'鉄道',cn:'铁路',c:'#15684a',p:'<rect x="5" y="3.5" width="14" height="12" rx="3"/><path d="M5 10.5h14M8.6 15.5L6.5 20M15.4 15.5l2.1 4.5"/><circle cx="9" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r=".9" fill="currentColor" stroke="none"/>'},
+ bus:{jp:'バス',cn:'巴士',c:'#a8442f',p:'<rect x="3.4" y="4.5" width="17.2" height="11" rx="2.4"/><path d="M3.4 10h17.2M7.5 15.5v3M16.5 15.5v3"/><circle cx="7" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="17" cy="13" r=".9" fill="currentColor" stroke="none"/>'},
+ taxi:{jp:'タクシー',cn:'出租车',c:'#a8442f',p:'<path d="M3.4 15.6v-3l2-4.6h13.2l2 4.6v3M3.4 15.6h17.2M6.4 15.6v2.6M17.6 15.6v2.6M6 12h12"/>'},
+ ferry:{jp:'フェリー',cn:'渡轮',c:'#1b5aa6',p:'<path d="M3.4 16.6h17.2l-2.3 3.6H5.7zM6.6 16.6V8h10.8v8.6M12 4v3.6"/>'},
+ locker:{jp:'コインロッカー',cn:'储物柜',c:'#3d444d',p:'<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M12 3.5v17M3.5 12h17"/><circle cx="8" cy="7.6" r=".8" fill="currentColor" stroke="none"/><circle cx="16" cy="7.6" r=".8" fill="currentColor" stroke="none"/>'},
+ toilet:{jp:'トイレ',cn:'洗手间',c:'#3d444d',p:'<circle cx="8" cy="6" r="1.9"/><path d="M8 8.6V15M5.6 10.6h4.8M8 15l-2 5M8 15l2 5"/><circle cx="16" cy="6" r="1.9"/><path d="M13.6 21l2.4-5.4 2.4 5.4M14.4 13h3.2"/>'},
+ wifi:{jp:'Wi-Fi',cn:'无线',c:'#146a75',p:'<path d="M3.5 9.2a13 13 0 0 1 17 0M6.8 12.6a8 8 0 0 1 10.4 0M10 16a4 4 0 0 1 4 0"/><circle cx="12" cy="19" r=".9" fill="currentColor" stroke="none"/>'},
+ ex:{jp:'両替',cn:'换钱',c:'#146a75',p:'<path d="M4 8.5h11l-2.6-2.6M20 15.5H9l2.6 2.6"/>'}
+};
+function signStrip(keys,cls){
+  return '<div class="signstrip'+(cls?' '+cls:'')+'">'+keys.filter(k=>SIGNS[k]).map(k=>{
+    const s=SIGNS[k];
+    return '<div class="sign"><div class="plate" style="background:'+s.c+'"><svg viewBox="0 0 24 24">'+s.p+'</svg></div>'
+      +'<div class="lb"><b>'+s.jp+'</b>'+s.cn+'</div></div>';
+  }).join('')+'</div>';
+}
+
+/* ================= 枢纽 ================= */
+const HUBS={
+ '2027-01-20':[
+  {n:'羽田 T3 → T2 转机',jp:'羽田空港 第3→第2ターミナル',tm:'3 小时 30 分 · 06:15 → 09:45',
+   tips:['06:15 落地 T3 → 入国審査 → 手荷物受取 → 税関，走出到达厅',
+         'T3 到 T2 不是走过去的：找「国内線乗り継ぎ」指示或免费循环巴士，约 10 分钟一班',
+         'T2 的 ANA 国内柜台重新托运行李 → 保安検査 → NH553 09:45 起飞，登机口 09:30 前到'],
+   signs:['arr','immig','baggage','customs','transfer','gate']},
+  {n:'函馆机场 HKD',jp:'函館空港',tm:'11:05 落地 · 11:40 前上巴士',
+   tips:['国内到达在一层，出门就是巴士站',
+         '去市区：巴士约 20 分钟 ¥500，终点函馆站前',
+         '15:00 才能进房，先到酒店寄行李再出门'],
+   signs:['arr','baggage','bus']}],
+ '2027-01-23':{n:'函馆港 渡轮码头',jp:'函館港 フェリーターミナル',tm:'开船前 45 分钟到港',
+  tips:['06:20 出酒店，06:55 前到港，07:40 开船',
+        '人车分流：行人走候船厅买票/换票后登船，别跟车走',
+        '前一晚 23:00 查欠航预报；欠航直接改新干线（新函馆北斗）'],
+  signs:['ferry','baggage','locker','toilet']},
+ '2027-01-25':{n:'津轻五所川原',jp:'津軽五所川原駅',tm:'提前 20 分钟到站台',
+  tips:['JR 五所川原站 与 津轻铁道 津轻五所川原站 两站相邻但不共构，出站走 1 分钟',
+        '暖炉列车自由席、先到先得；车上买票',
+        '回程末班车时刻出发前再确认一次'],
+  signs:['rail','locker','toilet']},
+ '2027-01-28':{n:'弘前站',jp:'弘前駅',tm:'宅急便 17:00 前交寄',
+  tips:['青森 → 弘前 奥羽本线，出站即 Toyoko Inn（站前）',
+        '站内有ヤマト营业所，大箱可刷卡寄到十和田 Route-Inn',
+        '寄完确认到达日写的是 2/1'],
+  signs:['rail','locker','baggage']},
+ '2027-02-01':{n:'新青森 → 七户十和田',jp:'新青森駅 / 七戸十和田駅',tm:'换乘留 20 分钟',
+  tips:['弘前 → 新青森 奥羽本线 45 分，站内换新干线，跟着「新幹線」标识走',
+        '七户十和田出站 → 十铁巴士 40 分到十和田市',
+        '新干线指定席乘车日 1 个月前开售'],
+  signs:['rail','transfer','bus','locker']},
+ '2027-02-04':{n:'青森港 渡轮码头',jp:'青森港 フェリーターミナル',tm:'登船截止 13:50',
+  tips:['10:30 出发，12:45 到港，13:50 前登船，14:20 开船',
+        '青森站 → 港 巴士约 20 分钟，打车约 15 分钟',
+        '欠航：青森 → 新青森 → 新函馆北斗 → 函馆，约 2.5 小时'],
+  signs:['ferry','bus','locker']},
+ '2027-02-07':[
+  {n:'函馆机场 HKD 出发',jp:'函館空港',tm:'12:50 出发 · 14:50 起飞',
+   tips:['12:50 从函馆站前坐机场巴士，13:15 到机场，14:50 起飞（国内线提前 1 小时够）',
+         '行李在函馆直接托运到浦东，值机时说「スルーチェックイン」',
+         '雪天巴士会堵，宁可早一班；到羽田后还要再转一次'],
+   signs:['dep','baggage','security','gate','bus']},
+  {n:'羽田 T2 转机 6 小时 20 分',jp:'羽田空港 第2ターミナル',tm:'16:20 落地 → 22:40 起飞',
+   tips:['16:20 落地 T2，行李已直挂，人直接走国际转机通道',
+         '6 小时 20 分：出关去品川 / 蒲田吃一顿再回来完全来得及（京急 15–20 分钟）',
+         '21:00 前回到航站楼；票面写 T2 出发，前一晚在 ANA 官网再核对一次航站楼'],
+   signs:['transfer','rail','locker','wifi','gate']}]
+};
+function hubCard(date){
+  const h=HUBS[date];
+  if(!h)return '';
+  const list=Array.isArray(h)?h:[h];
+  return list.map(x=>'<div class="hub"><div class="hh"><b>'+x.n+'</b><span class="hj">'+x.jp+'</span></div>'
+    +'<ul>'+x.tips.map(t=>'<li>'+t+'</li>').join('')+'</ul>'
+    +'<div class="tm">◷ '+x.tm+'</div>'+signStrip(x.signs,'in')+'</div>').join('');
+}
+
+/* ================= 航班 ================= */
+const VIA={
+ direct:{n:'直飞',d:'无转机'},
+ HND:{n:'羽田',d:'国际 T3 → 国内 T2（羽田 HND）'},
+ NRT:{n:'成田',d:'T1 国际 → T1 国内（成田 NRT）'},
+ ICN:{n:'仁川',d:'国际转国际（仁川 ICN）'},
+ CTS:{n:'新千岁',d:'国际 → 国内重挂（新千岁 CTS）'},
+};
+const FLDEF={via:'HND',legs:{
+ o1:{no:'NH968',rt:'PVG T2 → HND T3',dep:'02:35',arr:'06:15'},
+ o2:{no:'NH553',rt:'HND T2 → HKD',dep:'09:45',arr:'11:05'},
+ b1:{no:'NH556',rt:'HKD → HND T2',dep:'14:50',arr:'16:20'},
+ b2:{no:'NH967',rt:'HND T2 → PVG T2',dep:'22:40',arr:'01:15'}
+}};
+const FL=(function(){
+  const v=store.get(K.flt,null);
+  if(!v||!v.legs)return JSON.parse(JSON.stringify(FLDEF));
+  const o={via:v.via||'HND',legs:{}};
+  Object.keys(FLDEF.legs).forEach(k=>{o.legs[k]=Object.assign({},FLDEF.legs[k],v.legs[k]||{});});
+  return o;
+})();
+function saveFL(){store.set(K.flt,FL);}
+const L=()=>FL.legs;
+const hmOk=s=>/^([01]?\d|2[0-3]):[0-5]\d$/.test((s||'').trim());
+const toMin=s=>{const p=s.trim().split(':');return (+p[0])*60+(+p[1]);};
+const fmtM=m=>{m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60);};
+function layover(a,b){if(!hmOk(a)||!hmOk(b))return null;let d=toMin(b)-toMin(a);if(d<0)d+=1440;return d;}
+const dur=m=>m>=60?(Math.floor(m/60)+' 小时 '+(m%60?m%60+' 分':'')):m+' 分钟';
+function playbook(via){
+  const g=L(), S=[];
+  S.push(['浦东 T2 · 起飞前 3 小时','ANA 国际柜台在 T2；值机起飞前 60 分钟关闭（'+(hmOk(g.o1.dep)?g.o1.dep+' 起飞 → '+fmtM(toMin(g.o1.dep)-60)+' 截止':'01:35 截止')+'）。这张票不能改、不能退，别赌。','']);
+  if(via==='direct'){S.push(['落地即入境','函馆机场很小，入境后 20 分钟就能出大厅','']);return S;}
+  if(via==='HND'){
+    const l1=layover(g.o1.arr,g.o2.dep), l2=layover(g.b1.arr,g.b2.dep);
+    S.push(['行李直挂到函馆','同一 PNR、ANA 承运，值机时说「スルーチェックインでお願いします」；4 段都是 2 件 23kg 免费托运','']);
+    S.push(['T3 落地 → 入国審査','羽田早上入境排队 30–50 分钟，按最坏情况算；先入境再取行李','']);
+    S.push(['手荷物受取 → 税関','跟着「手荷物受取」走，取完行李过税関出到达厅','']);
+    S.push(['T3 → T2 换航站楼','出到达厅找「国内線乗り継ぎ」指示或免费循环巴士，约 10 分钟一班','']);
+    S.push(['T2 国内线再托运 + 保安検査','ANA 国内柜台；'+(g.o2.no||'NH553')+' '+g.o2.dep+' 起飞，登机口提前 15 分钟到','']);
+    if(l1)S.push(['去程转机共 '+dur(l1),'上面五步走完约 60–90 分钟，'+(l1>=150?'够用，还能吃个早饭':(l1>=120?'偏紧，别停留':'很紧，直接走')),'']);
+    if(l2)S.push(['回程羽田有 '+dur(l2),'行李直挂才能出关；京急 15–20 分钟到品川，'+fmtM(toMin(g.b2.dep)-90)+' 前回到航站楼','']);
+    S.push(['回程航站楼再确认一次','票面回程两段都写 T2；羽田国际出发以当日指示为准，出发前一晚在 ANA 官网核对','']);
+  }
+  if(via==='NRT'){
+    S.push(['成田 T1 同楼换乘','ANA 国际和国内都在 T1，南北翼步行 10–15 分钟','']);
+    S.push(['入境 → 取行李 → 税关','成田入境队伍比羽田更长，按 60 分钟算','']);
+    S.push(['国内线再托运 + 安检','T1 国内线出发层，注意别走到国际出发','≥ 120 分钟衔接']);
+  }
+  if(via==='ICN'){
+    S.push(['走 Transfer 通道','国际转国际不用入境韩国，跟着「Transfer」走，过一次安检','']);
+    S.push(['确认是否同一 PNR','分开出票要自己取行李重挂，成本差很多','']);
+    S.push(['找 ANA 转机柜台','仁川 T1，转机安检后直接去登机口','≥ 90 分钟衔接']);
+  }
+  if(via==='CTS'){
+    S.push(['新千岁要重挂行李','国际段落地后取行李，走国内线柜台重新托运','']);
+    S.push(['冬季除雪延误常见','新千岁是国内线枢纽，衔接留 2 小时以上','']);
+    S.push(['新千岁 → 函馆 约 40 分钟','这一段是国内线，注意别买成到札幌市区的巴士','≥ 120 分钟衔接']);
+  }
+  S.push(['日本时间比中国快 1 小时','机票上的时刻都是当地时间，倒推时别忘了','']);
+  S.push(['前段延误怎么办','直接找 ANA 的乗り継ぎカウンター，别自己出关再进','']);
+  return S;
+}
+function flightBody(){
+  const via=FL.via||'HND', g=L();
+  const one=(k,label)=>'<div class="grp"><div class="gh">'+label+'</div><div class="flt">'
+    +'<div><label>航班号</label><input data-fl="legs.'+k+'.no" value="'+(g[k].no||'')+'"></div>'
+    +'<div><label>航线</label><input data-fl="legs.'+k+'.rt" value="'+(g[k].rt||'')+'"></div>'
+    +'<div><label>起飞</label><input data-fl="legs.'+k+'.dep" value="'+(g[k].dep||'')+'" inputmode="numeric"></div>'
+    +'<div><label>落地</label><input data-fl="legs.'+k+'.arr" value="'+(g[k].arr||'')+'" inputmode="numeric"></div>'
+    +'</div></div>';
+  const rows=[];
+  if(hmOk(g.o1.dep))rows.push(['到浦东机场',fmtM(toMin(g.o1.dep)-180)+' 前 · 1/19 晚']);
+  if(hmOk(g.o1.arr)&&hmOk(g.o2.dep))rows.push(['羽田转机（去）',dur(layover(g.o1.arr,g.o2.dep))+' · '+g.o1.arr+'→'+g.o2.dep]);
+  if(hmOk(g.o2.arr))rows.push(['到函馆',g.o2.arr+' · 巴士 20 分']);
+  if(hmOk(g.b1.dep))rows.push(['到函馆机场',fmtM(toMin(g.b1.dep)-120)+' 前']);
+  if(hmOk(g.b1.arr)&&hmOk(g.b2.dep))rows.push(['羽田转机（回）',dur(layover(g.b1.arr,g.b2.dep))+' · '+g.b1.arr+'→'+g.b2.dep]);
+  if(hmOk(g.b2.arr))rows.push(['到浦东',g.b2.arr+(hmOk(g.b2.dep)&&toMin(g.b2.arr)<toMin(g.b2.dep)?' 次日':'')]);
+  const calc='<div class="card" style="margin-top:10px;padding:6px 16px"><div class="eyebrow" style="padding:10px 0 2px">自动算出来的</div>'
+    +rows.map(r=>'<div class="mrow"><div class="c" style="font-size:12.5px;flex:0 0 auto;white-space:nowrap">'+r[0]+'</div><div class="a" style="font-size:12.5px;font-weight:550;margin-left:auto;white-space:nowrap">'+r[1]+'</div></div>').join('')
+    +'<div class="note" style="padding:9px 0 10px">「前」= 建议到达时刻（国际 3 小时 / 国内 2 小时）；所有时刻按当地时间。</div>'
+    +'</div>';
+  return '<div class="card" style="margin-top:14px"><div class="eyebrow">已按行程单填好 · 存在这台手机上</div>'
+    +'<div class="chips"><span class="chip on">F97GFT</span><span class="chip">2 件 23kg 托运</span><span class="chip">1 件 10kg 随身</span><span class="chip warm">不可改退</span></div>'
+    +'<div class="seg" style="margin-top:12px">'+Object.keys(VIA).map(k=>'<button class="'+(via===k?'on':'')+'" data-via="'+k+'">'+VIA[k].n+'</button>').join('')+'</div>'
+    +'<div class="note" style="margin-top:8px">'+VIA[via].d+'</div>'
+    +one('o1','去程 1 · 1/20 上海 → 东京')+one('o2','去程 2 · 1/20 东京 → 函馆')
+    +one('b1','回程 1 · 2/7 函馆 → 东京')+one('b2','回程 2 · 2/7 东京 → 上海')
+    +calc+'</div>';
+}
+function subAirport(){
+  let h=flightBody();
+  h+='<div class="sec"><span class="d"></span>转机剧本</div><div class="card tight" style="padding-top:6px">'
+    +playbook(FL.via||'HND').map(s=>'<div class="jp"><div class="a">'+s[0]+(s[2]?'<span class="tg r" style="vertical-align:2px">'+s[2]+'</span>':'')+'</div>'
+      +(s[1]?'<div class="b">'+s[1]+'</div>':'')+'</div>').join('')+'</div>';
+  h+='<div class="sec"><span class="d"></span>机场里的指示牌</div>'
+    +'<div class="card" style="padding:14px 16px 12px">'+signStrip(Object.keys(SIGNS),'in')+'</div>';
+  h+='<div class="sec"><span class="d"></span>三个机场的实操</div>'
+    +'<div class="card"><ul class="plain">'
+    +'<li><b>浦东 PVG</b>：ANA 值机在 T2，02:35 起飞 → 01:35 截止；安检 + 边检按 60–80 分钟。</li>'
+    +'<li><b>羽田 HND</b>：去程 T3 入境、T2 出发，中间要换楼（免费循环巴士 10 分钟一班）；回程票面两段都在 T2。</li>'
+    +'<li><b>函馆 HKD</b>：国内到达一层，出门就是巴士站；出发也是这个小机场，提前 1 小时到足够。</li>'
+    +'<li>行李：4 段都是 2 件 23kg 免费托运、1 件 10kg 随身；同一 PNR，值机时说「スルーチェックイン」。</li>'
+    +'<li>票规：变更、退票 均不允许；行程须在 2027/4/20 前从函馆起飞（废票条款）。</li>'
+    +'</ul></div>';
+  return h;
+}
+
+/* ================= 探索清单 ================= */
+const EXP={
+ hakodate:{poi:[
+  ['函馆山','函館山ロープウェイ','缆车上山顶约 3 分钟。日落前 30 分钟到索道口，山顶风大，体感比市区低一档。','函館山ロープウェイ'],
+  ['五棱郭塔','五稜郭タワー','上午人最少，先上塔看星形城郭，再下去绕公园一圈。','五稜郭タワー'],
+  ['元町教会区','函館 元町','ハリストス正教会、カトリック元町教会集中在同一段坡道，雪天台阶很滑。','函館 元町 教会'],
+  ['金森红砖仓库','金森赤レンガ倉庫','晚上有灯饰；伴手礼在这里一站买齐，比朝市好逛。','金森赤レンガ倉庫'],
+  ['函馆朝市','函館朝市','早上 6 点陆续开门，海胆丼和いか刺身是主场。','函館朝市'],
+  ['大沼国定公园','大沼国定公園','JR 25–30 分，雪季看驹岳和结冰的湖面。','大沼国定公園'],
+  ['汤之川温泉','湯の川温泉','市电终点站，日归温泉多，离机场近，回程那天顺路。','湯の川温泉'],
+  ['热带植物园（猴子泡温泉）','函館市熱帯植物園','冬天最有名的画面是猕猴泡汤；就在汤之川温泉旁，室内可避雪。','函館市熱帯植物園'],
+  ['五棱郭 冬季灯饰','五稜郭 星の夢','护城河上的冬季点灯，日落后最好看；会期每年不同，到当地以官方为准。','五稜郭 星の夢']],
+  food:[
+  ['函馆朝市 海鲜丼','函館朝市 海鮮丼','海胆 + いくら 双拼是标准答案，¥2,500 上下。','函館朝市 海鮮丼'],
+  ['ラッキーピエロ','ラッキーピエロ','函馆土生土长的汉堡连锁，招牌是中式炸鸡堡。','ラッキーピエロ 函館'],
+  ['麺厨房 あじさい','麺厨房あじさい','函馆盐拉面的代表店，五棱郭附近。','麺厨房あじさい 函館'],
+  ['五島軒','五島軒','明治创业的咖喱老铺，本店在末广町。','五島軒 函館'],
+  ['美鈴コーヒー','美鈴コーヒー','函馆老牌自家烘焙，带一包豆子回去。','美鈴コーヒー 函館'],
+  ['元町一带老喫茶','函館 元町 喫茶店','雪天躲进老喫茶店点一杯深焙，比赶景点值。','函館 元町 喫茶店']],
+  shop:[
+  ['海产干货 / いか','函館朝市 干物','朝市现买现寄，比自己扛一路省事。','函館朝市 干物'],
+  ['スナッフルス 芝士蛋卷','スナッフルス 函館','函馆名物，冷藏保质期短，回程前一天再买。','スナッフルス 函館'],
+  ['五島軒 咖喱包','五島軒 函館','真空包，不占行李，回家能复刻。','五島軒 函館'],
+  ['金森赤レンガ倉庫','金森赤レンガ倉庫','杂货、玻璃、甜品一次打包。','金森赤レンガ倉庫']]},
+
+ aomori:{poi:[
+  ['青森鱼菜中心','青森魚菜センター','のっけ丼 本场：先买券再去各摊加料。周二定休。','青森魚菜センター'],
+  ['睡魔之家 WA RASSE','ねぶたの家 ワ・ラッセ','青森站步行 1 分钟，祭典实物花灯常年展出。','ねぶたの家 ワ・ラッセ'],
+  ['ASPAM 观光物产馆','青森県観光物産館アスパム','13 楼展望台看港区，楼下物产是全程最全的一处。','青森県観光物産館アスパム'],
+  ['广田神社','廣田神社 青森','青森市区，求胜运；离 ASPAM 不远，可顺路。','廣田神社 青森'],
+  ['青森县立美术馆','青森県立美術館','アレコ 壁画 + 白狗；周一休。','青森県立美術館'],
+  ['三内丸山遗迹','三内丸山遺跡','绳文聚落遗址，与美术馆同方向巴士；周一休。','三内丸山遺跡'],
+  ['八甲田缆车','八甲田ロープウェー','山顶树冰回廊 30–40 分；强风停运是常态，出发前看运行。','八甲田ロープウェー'],
+  ['酸汤温泉','酸ヶ湯温泉','八甲田山中，千人风吕；混浴，介意先问旅馆。','酸ヶ湯温泉'],
+  ['浅虫温泉','浅虫温泉','市区东侧的海边温泉街，火车 20 分钟。','浅虫温泉'],
+  ['浅虫水族馆','浅虫水族館','室内，雪天最稳的备选；在浅虫温泉站附近。','浅虫水族館']],
+  food:[
+  ['のっけ丼','青森魚菜センター のっけ丼','¥1,500 券起步，自己配一碗，当早午餐正好。','青森魚菜センター のっけ丼'],
+  ['味噌咖喱牛奶拉面','味噌カレー牛乳ラーメン','青森名物，听着怪，喝起来很顺。','味噌カレー牛乳ラーメン 青森'],
+  ['いがメンチ','いがメンチ 青森','青森乡土炸物，配饭或下酒都行。','いがメンチ 青森'],
+  ['A-FACTORY','A-FACTORY 青森','青森站旁，苹果酒 + 咖啡 + 物产，等车时最好用。','A-FACTORY 青森'],
+  ['三内丸山 遗迹食堂','三内丸山遺跡 食堂','看遗迹那天的午饭落点，不用回市区。','三内丸山遺跡 食堂']],
+  shop:[
+  ['苹果 / 苹果汁','A-FACTORY 青森','果汁比苹果好带，A-FACTORY 和站ビル都有。','A-FACTORY 青森'],
+  ['津軽塗','津軽塗 青森','青森传统漆器，小碟小碗最实用。','津軽塗 青森'],
+  ['ねぶた 小物','ねぶたの家 ワ・ラッセ','扇子、贴纸、小灯笼，轻便好带。','ねぶたの家 ワ・ラッセ'],
+  ['にんにく加工品','青森 にんにく 田子町','田子町产，蒜油、黑蒜，重但值得。','青森 にんにく 田子町']]},
+
+ hirosaki:{poi:[
+  ['弘前城 / 弘前公园','弘前城','天守内部冬季闭馆，公园免费；雪中天守最上镜。','弘前城'],
+  ['弘前れんが倉庫美術館','弘前れんが倉庫美術館','旧酒藏改的当代美术馆，室内暖和。','弘前れんが倉庫美術館'],
+  ['禅林街','禅林街 弘前','三十三间寺院成排，雪天极静，几乎没人。','禅林街 弘前'],
+  ['旧岩田家住宅','旧岩田家住宅','武家屋敷通，看津轻藩的日常尺度。','旧岩田家住宅'],
+  ['藤田記念庭園','藤田記念庭園','大正洋风庭园，园内有咖啡，可避雪。','藤田記念庭園']],
+  food:[
+  ['苹果派巡礼','弘前 アップルパイ','弘前名物，市内几十家各有配方，一天吃两家刚好。','弘前 アップルパイ'],
+  ['老喫茶店','弘前 喫茶店','弘前喫茶店文化很深，点一杯深焙坐半小时。','弘前 喫茶店'],
+  ['けの汁','けの汁 弘前','津轻乡土汤，冬天喝正好。','けの汁 弘前']],
+  shop:[
+  ['苹果 / 苹果派','弘前駅 物産','站前物产店就能买，苹果派有盒装。','弘前駅 物産'],
+  ['津軽塗','津軽塗 弘前','弘前是主产地之一，筷子最轻。','津軽塗 弘前'],
+  ['地酒','弘前 地酒','津轻的酒藏，小瓶装好带。','弘前 地酒']]},
+
+ aoni:{poi:[
+  ['青荷温泉','青荷温泉','无电、无 Wi-Fi 的ランプの宿；汤屋多混浴，介意就问。','青荷温泉'],
+  ['黒石こみせ通り','こみせ通り 黒石','木造屋檐连廊的老街，雪天也能走。','こみせ通り 黒石'],
+  ['温湯温泉（こけしの里）','温湯温泉 黒石','津轻こけし 的发源地，顺路可看。','温湯温泉 黒石']],
+  food:[
+  ['黒石つゆ焼きそば','黒石つゆ焼きそば','黑石名物：烧そば 泡在汤里，冬天吃很暖。','黒石つゆ焼きそば'],
+  ['炉边晚餐','青荷温泉','住宿含，山里只有这一顿，别错过。','青荷温泉']],
+  shop:[
+  ['つゆ焼きそば 土产','黒石 つゆ焼きそば','带回家自己煮，比糕点有记忆点。','黒石 つゆ焼きそば'],
+  ['津軽こけし','津軽こけし 温湯','温湯温泉一带的传统木偶。','津軽こけし 温湯']]},
+
+ towada:{poi:[
+  ['十和田市现代美术馆','十和田市現代美術館','草间弥生的大南瓜在门口；周一休。','十和田市現代美術館'],
+  ['官厅街通（驹街道）','官庁街通り 十和田','松并木 + 户外雕塑，散步 40 分钟，免费。','官庁街通り 十和田'],
+  ['三番街','三番街 十和田','屋台横丁式小酒馆街，晚上最热闹。','三番街 十和田'],
+  ['奥入濑溪流馆','奥入瀬渓流館','雪鞋团集合点；有柜台、厕所、投币储物柜。','奥入瀬渓流館'],
+  ['十和田湖 休屋','休屋 十和田湖','乙女の像、湖畔；冬季没有公交回市区。','休屋 十和田湖'],
+  ['子ノ口','子ノ口 十和田湖','十和田湖出水口，しぶき氷；在去休屋的路上。','子ノ口 十和田湖'],
+  ['十和田神社','十和田神社','参道冬季常封路，多数时候只能到鸟居。','十和田神社']],
+  food:[
+  ['十和田バラ焼き','十和田バラ焼き','牛肉 + 洋葱铁板烧，本地灵魂食物。','十和田バラ焼き 十和田'],
+  ['三番街 居酒屋','三番街 十和田 居酒屋','2/2 周二比 2/1 周一开门的店多。','三番街 十和田 居酒屋'],
+  ['十和田温泉','十和田温泉','街中当日归温泉，约 ¥500，走完一天泡 30 分钟。','十和田温泉']],
+  shop:[
+  ['バラ焼きのタレ','十和田 バラ焼き タレ','带一瓶回家复刻，比任何点心都实用。','十和田 バラ焼き タレ'],
+  ['にんにく加工品','十和田 にんにく','十和田是产地，蒜味噌、黑蒜。','十和田 にんにく']]}
+};
+const NEAR=[['咖啡','カフェ','☕'],['拉面','ラーメン','🍜'],['居酒屋','居酒屋','🍶'],['便利店','コンビニ','🏪'],
+ ['药妆','ドラッグストア','💊'],['超市','スーパー','🛒'],['温泉','日帰り温泉','♨️'],['车站','駅','🚉']];
+
+/* ================= 小组件 ================= */
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800);}
+function pinBtn(q){return '<a class="pin" href="'+mapsQ(q)+'" target="_blank" rel="noopener" aria-label="地图">'+PIN+'</a>';}
+function chips(d,noDay){
+  let h='<div class="chips">';
+  if(!noDay)h+='<span class="chip on">第 '+d.n+'/19 天 · '+d.wd+'</span>';
+  h+='<span class="chip cash">今日 ¥'+num(d.cash)+' · 约 '+(d.cash*R).toFixed(0)+' 元</span>';
+  const spx=spendOf(d.date);
+  if(spx)h+='<span class="chip'+(spx>d.cash?' warm':'')+'">已花 ¥'+num(spx)+(spx>d.cash?' · 超 ¥'+num(spx-d.cash):' · 余 ¥'+num(d.cash-spx))+'</span>';
+  if(d.stay&&d.stay!=='—')h+='<span class="chip">住 '+d.stay+(d.bf?' · 含早':' · 不含早')+'</span>';
+  return h+'</div>';
+}
+function tl(items,live){
+  let h='<div class="tl">';
+  for(const it of items){
+    const f=it[3]||0;
+    const cls=f===3?'k':(live&&f===1?'w':'');
+    let tag='';
+    if(f===1)tag='<span class="tg r">修订</span>';
+    if(f===2)tag='<span class="tg n">新增</span>';
+    if(f===3)tag='<span class="tg h">核心</span>';
+    const q=placeOf(it[1]);
+    h+='<div class="t">'+it[0]+'</div><div class="b '+cls+'"><div class="tt">'+it[1]+tag+(q?pinBtn(q):'')+'</div>'
+      +(it[2]?'<div class="td">'+it[2]+'</div>':'')+'</div>';
+  }
+  return h+'</div>';
+}
+function warn(x){return '<div class="warn"><span class="lb">出问题怎么办</span>'+x+'</div>';}
+function todoRow(t,ck){
+  return '<label class="chk'+(ck?' done':'')+(t.p===1?' p1':'')+'">'
+    +'<input type="checkbox" data-k="'+K.todo+'" data-id="'+t.id+'"'+(ck?' checked':'')+'>'
+    +'<div style="flex:1;min-width:0"><div class="t">'+t.t+'</div><div class="m">'+t.m+'</div></div></label>';
+}
+function stayCard(d){
+  const q=stayQuery(d.stay);
+  if(!q)return '';
+  return '<div class="card tight row" style="margin-top:10px;padding-top:12px;padding-bottom:12px"><div><div class="eyebrow">今晚住</div>'
+    +'<div style="font-size:13.5px;font-weight:600;margin-top:4px">'+d.stay+(d.bf?' · 含早':'')+'</div></div>'
+    +'<a class="mini" href="'+mapsQ(q)+'" target="_blank" rel="noopener">'+PIN+' 导航</a></div>';
+}
+
+/* ================= 今天 ================= */
+function renderToday(){
+  const el=$('#v-today');
+  const i=DATA.days.findIndex(x=>x.date===TODAY);
+  if(i>=0){el.innerHTML=todayLive(DATA.days[i]);return;}
+  if(offset>0){el.innerHTML=todayBefore();return;}
+  el.innerHTML=todayAfter();
+}
+function todayBefore(){
+  const st=store.get(K.todo,{});
+  const pri=DATA.todos.filter(t=>t.p===1).slice(0,3);
+  let h='<div class="hero"><div class="big">距出发</div><div class="d">T-'+offset+'</div>'
+    +'<div class="r">2027/1/20 周三 · 19 天 18 晚 · 单人 · 环线</div>'
+    +'<div class="chips"><span class="chip">函馆</span><span class="chip">青森</span><span class="chip">弘前</span><span class="chip">青荷</span><span class="chip">十和田</span></div>'
+    +'<div class="rule"></div>'
+    +'<div class="note" style="margin-top:12px;color:var(--txt2)">实际 <b>1/19 晚 23:30</b> 就要到浦东 T2（NH968 02:35 起飞）。出发前一晚别安排别的事。</div></div>';
+  h+='<div class="sec"><span class="d"></span>先做这三件</div>';
+  h+='<div class="card tight">'+pri.map(t=>todoRow(t,!!st[t.id])).join('')+'</div>';
+  h+='<div class="warn"><span class="lb">最急的一张票</span>2/4 青森→函馆渡轮 <b>2026/11/4 09:00 已开放</b>，现在就能订。别拖到 1 月。</div>';
+  h+='<div class="sec"><span class="d"></span>第 1 天</div>';
+  h+=dayBlock(DATA.days[0]);
+  h+='<div class="sec"><span class="d"></span>出门前 24 小时</div><div class="card"><div class="note">天气预报 · 八甲田缆车运行 · 两趟渡轮欠航预报，三件事一起看。看完全程就只剩执行。</div></div>';
+  h+='<div class="card flat"><div class="note">到了当地要找吃的、咖啡、药妆——<a href="#" data-go="explore">探索</a>那页按城市给了清单，也能一键搜附近；航班和转机在<a href="#" data-go="airport">机场与换乘</a>。</div></div>';
+  return h;
+}
+function todayLive(d){
+  const now=new Date();
+  const hm=pad(now.getHours())+':'+pad(now.getMinutes());
+  const timed=d.items.filter(it=>/^\d{1,2}:\d{2}$/.test(it[0]));
+  const next=timed.filter(it=>it[0]>=hm)[0];
+  const c=cityOfDay(d);
+  const sp=spendOf(d.date);
+  let h='<div class="hero"><div class="big">第 '+d.n+' 天 / 共 19 天</div>'
+    +'<div class="d">'+md(d.date)+' '+d.wd+'</div>'
+    +'<div class="r">'+d.city+(d.stay&&d.stay!=='—'?'　·　住 '+d.stay+(d.bf?'（含早）':''):'')+'</div>'
+    +'<div class="chips"><span class="chip cash">今日 ¥'+num(d.cash)+' · 约 '+(d.cash*R).toFixed(0)+' 元</span>'
+    +(sp?'<span class="chip'+(sp>d.cash?' warm':'')+'">已花 ¥'+num(sp)+' · '+(sp>d.cash?('超 ¥'+num(sp-d.cash)):('余 ¥'+num(d.cash-sp)))+'</span>':'')
+    +'<span class="chip">现在 '+hm+'</span>'+(d.core?'<span class="chip warm">核心日</span>':'')+'</div>'
+    +'<div class="rule"></div></div>';
+  if(next){
+    h+='<div class="card tight row" style="margin-top:12px"><div><div class="eyebrow">接下来</div>'
+      +'<div style="font-size:14.5px;font-weight:600;margin-top:4px">'+next[1]+'</div></div>'
+      +'<div style="font-size:21px;font-weight:680;font-variant-numeric:tabular-nums;color:var(--ice);letter-spacing:-.5px">'+next[0]+'</div></div>';
+  }else{
+    h+='<div class="card tight" style="margin-top:12px"><div class="eyebrow">今天的时间点都过了</div><div class="note" style="margin-top:5px">剩下的自己安排，别为了补一个点把明天搞累。</div></div>';
+  }
+  h+=stayCard(d)+hubCard(d.date);
+  h+='<div class="sec"><span class="d"></span>时间轴</div>';
+  h+='<div class="card">'+tl(d.items,true)+(d.warn?warn(d.warn):'')+'</div>';
+  h+='<div class="sec"><span class="d"></span>在这附近</div>';
+  h+='<div class="qgrid">'+NEAR.slice(0,4).map(x=>'<a href="'+mapsNear(x[1],c.jp)+'" target="_blank" rel="noopener"><span>'+x[2]+'</span>'+x[0]+'</a>').join('')+'</div>';
+  h+='<div class="qline">'
+    +'<a class="mini" href="https://www.google.com/search?q='+encodeURIComponent('天気 '+c.jp)+'" target="_blank" rel="noopener">☁ 今天天气</a>'
+    +'<a class="mini" href="'+mapsQ(c.jp+'駅')+'" target="_blank" rel="noopener">'+PIN+' 车站</a>'
+    +'<a class="mini" href="#" data-open="money">✎ 记一笔</a></div>';
+  return h;
+}
+function todayAfter(){
+  return '<div class="hero"><div class="big">旅行已结束</div><div class="d">2027/2/7</div><div class="r">19 天走完了，这一页留着回看。</div><div class="rule"></div></div>'
+    +'<div class="card"><div class="note">全程还在「行程」里，逐日时间轴、地图和出问题怎么办都保留着。</div></div>';
+}
+function dayBlock(d){
+  const c=cityOfDay(d);
+  let h='<div class="card"><div class="row"><div><div class="h2">'+d.n+'. '+d.city+'</div>'
+    +'<div class="sub" style="margin-top:3px">'+md(d.date)+' '+d.wd+' · 第 '+d.n+' 天</div></div>'
+    +'<span class="chip" style="color:'+c.c+';border-color:color-mix(in srgb,'+c.c+' 34%,var(--line))">'+c.cn+'</span></div>';
+  h+=chips(d,true)+tl(d.items)+(d.warn?warn(d.warn):'');
+  return h+'</div>';
+}
+
+/* ================= 行程 ================= */
+function renderDays(){
+  let h='<div class="row" style="margin:20px 0 0"><div><div class="h1" style="margin:0">19 天</div>'
+    +'<div class="sub">点开看时间轴 · 图钉开地图</div></div>'
+    +'<button class="chip" data-today="1">回到今天</button></div>';
+  h+='<div class="tripbar">'+DATA.days.map(d=>{
+    const c=cityOfDay(d);
+    return '<b class="'+(d.date===TODAY?'today':'')+'" style="color:'+c.c+'" data-scroll="'+d.date+'"></b>';
+  }).join('')+'</div>';
+  h+='<div class="sub" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">'
+    +CITYLIST.map(id=>{const c=cityCn(id);return '<span style="display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--dim2)"><i style="width:5px;height:5px;border-radius:1.5px;background:'+c.c+'"></i>'+c.cn+'</span>';}).join('')+'</div>';
+  let lm='';
+  DATA.days.forEach(d=>{
+    const mo=d.date.slice(5,7);
+    if(mo!==lm){lm=mo;h+='<div class="msep">'+(Number(mo)===1?'一月 · 函馆 / 青森 / 弘前 / 青荷':'二月 · 十和田 / 函馆')+'</div>';}
+    h+=dayDetails(d);
+  });
+  h+='<div class="card flat" style="margin-top:18px"><div class="note">标 <span class="tg r">修订</span> 是 v2 相对 9/30 版的改动，<span class="tg n">新增</span> 是本版加的提醒，<span class="tg h">核心</span> 是这趟的重点活动。</div></div>';
+  $('#v-days').innerHTML=h;
+}
+function dayDetails(d){
+  const open=openDays.has(d.date)||d.date===TODAY;
+  const c=cityOfDay(d);
+  return '<details class="day'+(d.date===TODAY?' is-today':'')+'" id="d-'+d.date+'" data-date="'+d.date+'"'+(open?' open':'')+'>'
+    +'<summary><div class="rail" style="background:'+c.c+'"></div>'
+    +'<div class="dt"><b>'+md(d.date)+'</b>'+d.wd+'</div>'
+    +'<div class="dp"><div class="c">'+d.city+(d.core?' <span class="tg h">核心日</span>':'')+'</div><div class="s">'+d.k+'</div></div>'
+    +'<div class="ar">›</div></summary><div class="dbody">'
+    +chips(d,true)+tl(d.items)+stayCard(d)+hubCard(d.date)+(d.warn?warn(d.warn):'')+'</div></details>';
+}
+
+/* ================= 探索 ================= */
+function detect(){
+  if(!navigator.geolocation){toast('这台浏览器不给定位，用城市名搜');return;}
+  toast('正在定位…');
+  navigator.geolocation.getCurrentPosition(
+    p=>{GEO={lat:p.coords.latitude.toFixed(5),lng:p.coords.longitude.toFixed(5),acc:Math.round(p.coords.accuracy)};toast('已定位，附近搜索用你的坐标');renderExplore();},
+    ()=>{toast('定位被拒或超时，改成按城市名搜');},
+    {timeout:8000,maximumAge:300000,enableHighAccuracy:false}
+  );
+}
+function renderExplore(){
+  const saved=store.get(K.city,'');
+  const auto=currentCity();
+  const id=CITYLIST.indexOf(saved)>=0?saved:auto.id;
+  const c=cityCn(id);
+  const d=EXP[id]||EXP.hakodate;
+  let h='<div class="h1">探索</div><div class="sub">按你所在的城市给建议 · 到店前先看图确认营业时间</div>';
+  h+='<div class="cityrow">'+CITYLIST.map(x=>{const cc=cityCn(x);
+    return '<button class="cbtn'+(x===id?' on':'')+'" data-city="'+x+'"><i style="color:'+cc.c+'"></i>'+cc.cn+'</button>';}).join('')+'</div>';
+  h+='<div class="note" style="margin:4px 0 0">'+(id===auto.id?('按行程表，你现在应该在 <b>'+auto.cn+'</b>（'+c.when+'）'):('已切到 <b>'+c.cn+'</b>（行程里是 '+c.when+'）'))
+    +(saved?'　·　<a href="#" data-city="">跟随日期</a>':'')+'</div>';
+  h+='<div class="nearbox"><div class="nearhead"><span class="dot"></span>'
+    +(GEO?('已定位 '+GEO.lat+', '+GEO.lng+'（±'+GEO.acc+'m）'):('用「'+c.cn+'」做范围搜索'))
+    +'<button data-locate="1">'+(GEO?'重新定位':'定位')+'</button></div>'
+    +'<div class="qgrid">'+NEAR.map(x=>'<a href="'+mapsNear(x[1],c.jp)+'" target="_blank" rel="noopener"><span>'+x[2]+'</span>'+x[0]+'</a>').join('')+'</div>'
+    +'<div class="searchbox"><input id="exq" placeholder="搜什么？例：味噌ラーメン"><button data-exsearch="1">搜索</button></div></div>';
+  h+='<div class="seg">'+[['poi','景点'],['food','美食咖啡'],['shop','值得买']].map(t=>'<button class="'+(exTab===t[0]?'on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
+  const list=d[exTab]||[];
+  h+='<div style="margin-top:12px">'+list.map(it=>{
+    const q=it[3]||it[0], jp=it[1];
+    return '<div class="poi"><div class="ph"><div style="flex:1;min-width:0"><div class="nm">'+it[0]+'</div><div class="jp">'+jp+'</div></div>'
+      +'<span class="tag">'+c.cn+'</span></div>'
+      +'<div class="ds">'+it[2]+'</div>'
+      +'<div class="acts"><a class="mini" href="'+mapsQ(q)+'" target="_blank" rel="noopener">'+PIN+' 地图</a>'
+      +'<a class="mini yt" href="'+ytQ(jp+' '+c.jp)+'" target="_blank" rel="noopener">'+YTI+' 视频</a></div></div>';
+  }).join('')+'</div>';
+  h+='<div class="card flat" style="margin-top:18px"><div class="note">清单 v2026.11 · 按 2026 冬的资料整理，精选而非全量；<b>地图</b>开 Google Maps，<b>视频</b>开 YouTube 搜实拍。营业时间与冬季休业以地图上的最新信息为准。</div></div>';
+  $('#v-explore').innerHTML=h;
+}
+
+/* ================= 待办 ================= */
+function renderTodo(){
+  const st=store.get(K.todo,{});
+  const done=DATA.todos.filter(t=>st[t.id]).length;
+  let h='<div class="h1">待办</div><div class="sub" id="pcount">'+done+' / '+DATA.todos.length+' 已完成 · 勾选存在这台手机上</div>'
+    +'<div class="bar"><i id="pbar" style="width:'+(done/DATA.todos.length*100)+'%"></i></div>';
+  h+='<div class="card tight" style="margin-top:16px">'+DATA.todos.map(t=>todoRow(t,!!st[t.id])).join('')+'</div>';
+  h+='<div class="sec"><span class="d"></span>预订时间轴</div><div class="card tight">'
+    +DATA.timeline.map(x=>'<div class="jp"><div class="a">'+x[0]+'</div><div class="b">'+x[1]+'</div></div>').join('')+'</div>';
+  h+='<div class="sec"><span class="d"></span>已核实，不用再查</div><div class="card"><ul class="plain">'
+    +'<li>十和田湖冬物语 2027 会期 2/6–2/14 —— 你的 2/2–2/3 不在会期，没有花火与雪灯。</li>'
+    +'<li>暖炉列车自由席、先到先得，不需要预约。</li>'
+    +'<li>渡轮 3 个月前同日 09:00 开票，两趟都已过开售日。</li>'
+    +'<li>奥入濑溪流冬季只有「有向导 / 有团」的入口，暴雪天不要自己进封闭区间。</li>'
+    +'<li>休屋冬季没有公共交通回市区，出租车单程定额 ¥18,500。</li>'
+    +'</ul></div>';
+  $('#v-todo').innerHTML=h;
+}
+
+/* ================= 电话 ================= */
+function renderTel(){
+  let h='<div class="h1">电话</div><div class="sub">点一下就拨 · 日本境内拨 0 开头，国内卡漫游拨 +81</div>';
+  DATA.calls.forEach(c=>{
+    h+='<a class="callbtn" href="tel:'+c[3]+'"><div style="min-width:0"><div class="nm">'+c[0]+'</div>'
+      +'<div class="no">'+c[2]+' · '+c[1]+'</div>'+(c[4]?'<div class="no">'+c[4]+'</div>':'')+'</div><span class="go">拨打</span></a>';
+  });
+  h+='<div class="card flat" style="margin-top:16px"><div class="note">让 Route-Inn 十和田前台代打电话，是商务酒店的标准服务：确认班次、预约送迎、问集合点，都可以交给前台。</div></div>';
+  $('#v-tel').innerHTML=h;
+}
+
+/* ================= 更多 ================= */
+const TILES=[
+ ['airport','机场与换乘','航班卡 · 转机剧本 · 指示牌','var(--ice)','M12 3.2c.8 0 1.4 1 1.4 2.6v4.4l6 3.4v1.9l-6-1.7v3.3l2.1 1.5v1.4L12 19l-3.5 1v-1.4l2.1-1.5v-3.3l-6 1.7v-1.9l6-3.4V5.8c0-1.6.6-2.6 1.4-2.6z',1],
+ ['stay','住宿与预订','7 段 · 渠道 / 订单号 / 凭证','var(--amber)','M3 19v-5.4h18V19M3 19v1.6M21 19v1.6M6.4 13.6V9.9a1.3 1.3 0 0 1 1.3-1.3h3.3a1.3 1.3 0 0 1 1.3 1.3v3.7M13 13.6V9.9a1.3 1.3 0 0 1 1.3-1.3h3.3a1.3 1.3 0 0 1 1.3 1.3v3.7',1],
+ ['money','预算与现金','总额可调 · 逐日额度','var(--green)','M7.5 4.6l4.5 6.4 4.5-6.4M12 11v9.4M8.4 13.6h7.2M8.4 16.6h7.2',0],
+ ['transit','交通与备份','渡轮 / 转场 / 硬约束','var(--ice)','M4 17.5V8.4A2.4 2.4 0 0 1 6.4 6h11.2A2.4 2.4 0 0 1 20 8.4v9.1M4 12.5h16M7.5 17.5v2M16.5 17.5v2',0],
+ ['gear','装备清单','出发前对照打勾','var(--amber)','M9 7V5.5A2.5 2.5 0 0 1 11.5 3h1A2.5 2.5 0 0 1 15 5.5V7M4.5 7h15l-1 12.5a2 2 0 0 1-2 1.8H7.5a2 2 0 0 1-2-1.8z',0],
+ ['lang','五句日语','给向导看的卡片','var(--violet)','M4 5.5h11v8H8l-4 3.5zM19.5 9.5v8L16 15H10',0],
+ ['links','官方入口','官网 / 预约页','var(--pink)','M10 14a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 0 0-5.7-5.7L11 7.3M14 10a4 4 0 0 0-5.7 0L6 12.3a4 4 0 0 0 5.7 5.7l1.3-1.3',0],
+ ['flags','单人修订','5 条要改的口径','var(--red)','M12 8v5M12 16.5h.01M10.3 4.2 3.5 16.5A1.8 1.8 0 0 0 5.1 19.2h13.8a1.8 1.8 0 0 0 1.6-2.7L13.7 4.2a1.9 1.9 0 0 0-3.4 0z',0],
+ ['install','装到手机','主屏图标 · 离线','var(--txt2)','M12 3.5v11M8 10.5l4 4 4-4M4.5 17.5v1.2a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.2',0],
+ ['about','关于','数据来源与版本','var(--dim2)','M12 20.6a8.6 8.6 0 1 0 0-17.2 8.6 8.6 0 0 0 0 17.2zM12 11v5M12 8h.01',0]
+];
+function renderMore(){
+  if(sub){renderSub();return;}
+  let h='<div class="h1">更多</div><div class="sub">每个入口都是单独一页</div>';
+  h+='<div class="grid">'+TILES.map(t=>'<button class="tile'+(t[5]?' wide':'')+'" data-sub="'+t[0]+'">'
+    +'<span class="ic" style="color:'+t[3]+'"><svg viewBox="0 0 24 24"><path d="'+t[4]+'"/></svg></span>'
+    +'<span class="tt">'+t[1]+'</span><span class="dd">'+t[2]+'</span></button>').join('')+'</div>';
+  h+='<div class="card flat" style="margin-top:18px"><div class="note">单文件网页：内容全部内嵌，打开后不联网也能看；勾选、航班、预算存在这台手机的浏览器里。</div></div>';
+  $('#v-more').innerHTML=h;
+}
+function renderSub(){
+  const t=TILES.find(x=>x[0]===sub);
+  let body='';
+  if(sub==='airport')body=subAirport();
+  if(sub==='stay')body=subStay();
+  if(sub==='money')body=subMoney();
+  if(sub==='transit')body=subTransit();
+  if(sub==='gear')body=subGear();
+  if(sub==='lang')body=subLang();
+  if(sub==='links')body=subLinks();
+  if(sub==='flags')body=subFlags();
+  if(sub==='install')body=subInstall();
+  if(sub==='about')body=subAbout();
+  $('#v-more').innerHTML='<div style="margin-top:20px">'+body+'</div>';
+  if(sub==='money')bindConv();
+}
+
+/* ================= 预算 ================= */
+const DAILY=DATA.money.reduce((a,b)=>a+b[2],0);
+const GIFT=8000;
+function budgetTotal(){const v=store.get(K.cash,180000);const n=parseInt(v,10);return isFinite(n)&&n>0?n:180000;}
+function moneyHead(){
+  const total=budgetTotal(), flex=total-DAILY-GIFT, spent=spendSum(), left=total-spent;
+  return '<div class="eyebrow">现金总额（可调）</div>'
+    +'<div class="big2" style="margin-top:8px">¥'+num(total)+'</div>'
+    +'<div class="sub">≈ '+(total*R).toFixed(0)+' 元 · 100 日元 = '+DATA.meta.rate+' 元</div>'
+    +'<div class="stepper"><button data-cash="-1">−</button><input id="cashIn" inputmode="numeric" value="'+total+'"><button data-cash="1">+</button></div>'
+    +'<div class="presets">'+[148391,160000,180000,200000].map(v=>'<button class="chip" data-cashset="'+v+'">'+(v===180000?'18 万':v===200000?'20 万':v===160000?'16 万':'14.8 万')+'</button>').join('')+'</div>'
+    +'<div class="chips"><span class="chip">每日额度 '+num(DAILY)+'</span><span class="chip">伴手礼 '+num(GIFT)+'</span>'
+    +'<span class="chip'+(flex<0?' warm':'')+'">机动 '+(flex<0?'−':'')+num(Math.abs(flex))+'</span></div>'
+    +'<div class="bar" style="margin-top:16px"><i id="mbar" style="width:'+Math.min(100,spent/Math.max(1,total)*100)+'%"></i></div>'
+    +'<div class="chips"><span class="chip" id="mspent">已花 ¥'+num(spent)+'</span>'
+    +'<span class="chip'+(left<0?' warm':'')+'" id="mleft">'+(left<0?'超 ¥'+num(-left):'剩 ¥'+num(left))+'</span></div>'
+    +'<div class="note" style="margin-top:12px">'+(!isFinite(flex)||flex<0
+      ? '这个数低于「每日额度 + 伴手礼」，机动金是负的——要么加钱，要么压每日额度。'
+      : '机动金 = 总额 − 每日额度 − 伴手礼，用来兜渡轮欠航、临时打车、加一顿好的。超支从机动扣；连续两天超支就把咖啡 / 零食压到 500/天。')
+    +'</div>';
+}
+function moneyRows(){
+  const m=spendMap();
+  return DATA.money.map(r=>{
+    const sp=(m[r[0]]==null?'':m[r[0]]);
+    return '<div class="srow">'
+      +'<button class="sd" data-jump="'+r[0]+'" title="跳到那天">'+md(r[0])+'</button>'
+      +'<div class="sc">'+r[1]+'<i>'+r[3]+'</i></div>'
+      +'<input class="sin" data-spend="'+r[0]+'" inputmode="numeric" placeholder="已花" value="'+sp+'">'
+      +'<div class="sa">'+num(r[2])+'</div></div>';
+  }).join('');
+}
+function refreshMoney(){
+  const total=budgetTotal(), spent=spendSum(), left=total-spent;
+  const a=$('#mspent'),b=$('#mleft'),bar=$('#mbar');
+  if(a)a.textContent='已花 ¥'+num(spent);
+  if(b){b.textContent=(left<0?'超 ¥'+num(-left):'剩 ¥'+num(left));b.className='chip'+(left<0?' warm':'');}
+  if(bar)bar.style.width=Math.min(100,spent/Math.max(1,total)*100)+'%';
+}
+function subMoney(){
+  let h='<div class="card" style="margin-top:14px">'+moneyHead()+'</div>';
+  h+='<div class="card"><div class="eyebrow">换算 · 任填一边</div>'
+    +'<div class="conv"><span class="u">日元</span><input id="jy" inputmode="decimal" placeholder="0"></div>'
+    +'<div class="conv"><span class="u">人民币</span><input id="cy" inputmode="decimal" placeholder="0"></div></div>';
+  h+='<div class="sec"><span class="d"></span>每天额度 · 中间填实花</div>'
+    +'<div class="card tight">'+moneyRows()+'</div>'
+    +'<div class="spent-hint">左边日期点了会跳到那天的行程；中间填当天实际花掉的日元，最右是额度。填完上面的「已花 / 剩」会自动更新。</div>';
+  h+='<div class="card flat"><div class="note">青荷温泉房费 ¥34,100 刷 Visa，不走现金。每日额度是按 2026-10 的物价编的，日元贬了就多带点。</div></div>';
+  return h;
+}
+function bindConv(){
+  const cy=$('#cy'),jy=$('#jy'),ci=$('#cashIn');
+  if(cy&&jy){
+    cy.addEventListener('input',()=>{const v=parseFloat(cy.value);jy.value=(isFinite(v)&&v>0)?Math.round(v/R):'';});
+    jy.addEventListener('input',()=>{const v=parseFloat(jy.value);cy.value=(isFinite(v)&&v>0)?(v*R).toFixed(0):'';});
+  }
+  if(ci){
+    ci.addEventListener('change',()=>{
+      const n=parseInt(ci.value.replace(/[^0-9]/g,''),10);
+      if(!isFinite(n)||n<=0){toast('填个数字');return;}
+      store.set(K.cash,n);renderSub();
+    });
+  }
+}
+function subTransit(){
+  return '<div style="margin-top:12px">'+DATA.transit.map(g=>'<div class="sec"><span class="d"></span>'+g.h+'</div>'
+    +'<div class="card tight">'+(g.s?'<div class="note" style="padding:10px 0 2px">'+g.s+'</div>':'')
+    +g.rows.map(r=>'<div class="mrow"><div class="c"><div style="font-weight:600;font-size:13px">'+r[0]+'</div><div class="n">'+r[1]+'</div></div></div>').join('')+'</div>').join('')
+    +'<div class="warn"><span class="lb">硬约束</span>休屋冬季没有公共交通回市区。出租车单程定额 ¥18,500，包车一天约 ¥35,000–45,000，不能「放下就走」。</div></div>';
+}
+function subGear(){
+  const st=store.get(K.gear,{});
+  return DATA.gear.map((g,gi)=>'<div class="grp"><div class="gh">'+g.g+'</div><div class="card tight">'
+    +g.items.map((x,xi)=>'<label class="chk'+(st['g'+gi+'-'+xi]?' done':'')+'">'
+      +'<input type="checkbox" data-k="'+K.gear+'" data-id="g'+gi+'-'+xi+'"'+(st['g'+gi+'-'+xi]?' checked':'')+'>'
+      +'<div style="flex:1;min-width:0"><div class="t">'+x+'</div></div></label>').join('')+'</div></div>').join('')
+    +'<div class="card flat" style="margin-top:16px"><div class="note">雪鞋含在团费里；雪靴 ¥500–550/双、数量有限，预约时说尺码；冰爪自备。</div></div>';
+}
+function subLang(){
+  return '<div class="card tight" style="margin-top:14px">'
+    +DATA.lang.map(x=>'<div class="jp"><div class="a">'+x[0]+'</div><div class="b">'+x[1]+'</div></div>').join('')
+    +'<div class="jp"><div class="b" style="margin-top:6px">预约备注（日文）：日本語が話せません。翻訳アプリを使います。集合場所・時間・持ち物をメールで教えてください。</div></div></div>'
+    +'<div class="card flat"><div class="note">集合点选「奥入濑溪流馆」而不是野外的 OIRASE BASE：有柜台、厕所、储物柜，沟通失败也能靠指认。</div></div>';
+}
+function subLinks(){
+  return '<div class="card tight" style="margin-top:14px">'
+    +DATA.links.map(l=>'<a class="lnk" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'<span class="x">↗</span></a>').join('')+'</div>'
+    +'<div class="card flat"><div class="note">ANA 行程：ana.co.jp → My Booking，输入预订号 F97GFT + 姓 CHEN 可查（需正常浏览器会话）。</div></div>';
+}
+function subFlags(){
+  return '<div class="card" style="margin-top:14px">'
+    +DATA.flags.map(f=>'<div class="jp"><div class="b" style="font-size:12.5px;color:var(--txt2)">'+f+'</div></div>').join('')+'</div>';
+}
+function subInstall(){
+  return '<div class="card" style="margin-top:14px"><ul class="plain">'
+    +'<li>把这个 .html 发到微信「文件传输助手」，在 iPhone「文件」App 里用浏览器打开。</li>'
+    +'<li>或者放到任意网盘 / 静态托管的直链，Safari 打开后「分享 → 添加到主屏幕」。</li>'
+    +'<li>全部内容内嵌在这一个文件里——打开之后断网、飞行模式、青荷温泉没信号，都照样能看。</li>'
+    +'<li>勾选、航班、预算存在本机浏览器，换浏览器或换手机不会同步。</li>'
+    +'</ul></div><div class="card flat"><div class="note">想在微信里发给别人看，直接把文件发过去即可；对方用浏览器打开就是同一份。</div></div>';
+}
+function subAbout(){
+  let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('aomori.')===0)n++;}}catch(e){}
+  return '<div class="card" style="margin-top:14px"><div class="note">内容来自工作区的 v2 攻略（2026-10-26 核验）、单人现金表，以及 2026 冬的公开资料；机场与转机部分为通用流程，具体以 ANA 行程单和机场当日指示为准。<br><br>'
+    +'v'+DATA.meta.ver+' · r6 · 19 天 18 晚 · 单人</div></div>'
+    +'<div class="sec"><span class="d"></span>备份与恢复</div>'
+    +'<div class="card"><div class="note">勾选、记账、住宿订单号、航班、预算都只存在这台手机的浏览器里。换手机或清 Safari 数据前，先导出一份 JSON。</div>'
+    +'<div class="qline">'
+    +'<button class="mini" id="expBtn">⌤ 导出备份</button>'
+    +'<label class="mini" style="cursor:pointer">⌂ 导入备份<input type="file" id="impFile" accept=".json,application/json" hidden></label>'
+    +'<button class="chip" id="resetAll">清空所有勾选</button></div>'
+    +'<div class="note" style="margin-top:10px">当前有 '+n+' 组本地数据。</div></div>';
+}
+function exportData(){
+  const o={app:'aomori-trip',v:1,at:new Date().toISOString(),data:{}};
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('aomori.')===0)o.data[k]=localStorage.getItem(k);}}catch(e){}
+  const blob=new Blob([JSON.stringify(o,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='青森行程_备份_'+isoOf(new Date())+'.json';
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{try{URL.revokeObjectURL(a.href);}catch(e){}a.remove();},1500);
+  toast('已导出，去「文件」里找');
+}
+function importData(file){
+  if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const o=JSON.parse(String(r.result));
+      const d=o&&o.data?o.data:o;
+      let n=0;
+      Object.keys(d||{}).forEach(k=>{
+        if(k.indexOf('aomori.')!==0)return;
+        localStorage.setItem(k,typeof d[k]==='string'?d[k]:JSON.stringify(d[k]));n++;
+      });
+      toast('已恢复 '+n+' 组数据，正在刷新…');
+      setTimeout(()=>location.reload(),700);
+    }catch(e){toast('这个文件读不出来，可能不是备份');}
+  };
+  r.onerror=()=>toast('读取失败');
+  r.readAsText(file);
+}
+
+/* ================= 住宿与预订 ================= */
+const SK='aomori.stay.v1';
+const CHAN={agoda:{n:'Agoda',c:'var(--ice)'},alipay:{n:'支付宝',c:'var(--violet)'},official:{n:'官网',c:'var(--green)'},other:{n:'其他',c:'var(--dim)'}};
+const CHORDER=['agoda','alipay','official','other'];
+const PAY={unknown:{n:'付款待填'},prepaid:{n:'预付'},arrival:{n:'到店付'},paid:{n:'已付'}};
+const PAYORDER=['unknown','prepaid','arrival','paid'];
+const STAYS=[
+ {id:'hkd1',from:'1/20',to:'1/23',n:3,city:'函馆',nm:'Pension Jokura',jp:'ペンション ジョクラ',bf:false,ch:'agoda',q:'ペンション ジョクラ 函館',
+  note:'不含早。11:05 落地 → 12:10 前后到酒店寄行李，15:00 才能进房。'},
+ {id:'aom1',from:'1/23',to:'1/28',n:5,city:'青森',nm:'Richmond Hotel Aomori',jp:'リッチモンドホテル青森',bf:false,ch:'agoda',q:'リッチモンドホテル青森',
+  note:'不含早。1/24 早上去鱼菜中心吃のっけ丼（周二定休，周日正好）。'},
+ {id:'hir1',from:'1/28',to:'1/29',n:1,city:'弘前',nm:'Toyoko Inn 弘前站前',jp:'東横イン弘前駅前',bf:true,ch:'agoda',q:'東横イン弘前駅前',
+  note:'含早。站前；当天要把大箱用宅急便寄到十和田 Route-Inn。'},
+ {id:'aoni',from:'1/29',to:'1/31',n:2,city:'黑石·青荷',nm:'青荷温泉',jp:'青荷温泉',bf:true,ch:'official',q:'青荷温泉',tel:'0172-54-8588',
+  note:'含早晚。无电、无 Wi-Fi、无 ATM；送迎 1/29 与 1/31 必须分别预约；房费 ¥34,100 刷 Visa，入汤税 150 现金。'},
+ {id:'hir2',from:'1/31',to:'2/1',n:1,city:'弘前',nm:'Toyoko Inn 弘前站前',jp:'東横イン弘前駅前',bf:true,ch:'agoda',q:'東横イン弘前駅前',
+  note:'含早。和 1/28 那晚是同一家，中间隔着青荷两晚 —— 确认是两笔独立订单。'},
+ {id:'tow1',from:'2/1',to:'2/4',n:3,city:'十和田',nm:'Hotel Route-Inn 十和田',jp:'ホテルルートイン十和田',bf:true,ch:'agoda',q:'ホテルルートイン十和田',
+  note:'含早。青森県十和田市西二番町 13-2；15:00 才能入住，早到先寄行李；到奥入瀬渓流館约 22.4 km。'},
+ {id:'hkd2',from:'2/4',to:'2/7',n:3,city:'函馆',nm:"La'gent Stay 函馆站前",jp:'ラジェントステイ函館駅前',bf:true,ch:'agoda',q:'ラジェントステイ函館駅前',
+  note:'含早。函馆站前，有天然温泉大浴场；2/7 的飞机 14:50，12:20 回酒店取行李。'}
+];
+function stayMeta(){
+  const st=store.get(SK,{});
+  const ch={agoda:0,alipay:0,official:0,other:0};
+  let v=0,p=0,amtn=0,amt=0,paidn=0;
+  STAYS.forEach(s=>{
+    ch[(st[s.id]&&st[s.id].ch)||s.ch]=(ch[(st[s.id]&&st[s.id].ch)||s.ch]||0)+1;
+    if(st[s.id+'.v'])v++;
+    if(st[s.id+'.p'])p++;
+    const a=parseFloat((st[s.id]&&st[s.id].amt)||'');
+    if(isFinite(a)&&a>0){amtn++;amt+=a;}
+    const pay=(st[s.id]&&st[s.id].pay)||'unknown';
+    if(pay==='prepaid'||pay==='paid')paidn++;
+  });
+  return {st,ch,v,p,amtn,amt,paidn};
+}
+function subStay(){
+  const m=stayMeta();
+  let h='<div class="card"><div class="eyebrow">7 段 · 18 晚 · 3 个渠道</div>'
+    +'<div class="chips">'+CHORDER.filter(k=>m.ch[k]).map(k=>'<span class="chip" style="color:'+CHAN[k].c+'">'+CHAN[k].n+' '+m.ch[k]+'</span>').join('')+'</div>'
+    +'<div class="bar"><i id="staybar" style="width:'+(m.v/STAYS.length*100)+'%"></i></div>'
+    +'<div class="note" id="staymeta" style="margin-top:10px">确认单已离线存 '+m.v+'/7 · 入住人数已核对 '+m.p+'/7 · 已填金额 '+m.amtn+'/7'
+    +(m.amt?'（合计 ¥'+num(m.amt)+'）':'')+'</div>'
+    +'<div class="note" style="margin-top:6px">有一笔是支付宝买的：点卡片右上角的渠道标签，可以在 Agoda → 支付宝 → 官网 → 其他 之间切换。</div></div>';
+
+  h+='<div class="warn"><span class="lb">开订之后要做的三件事</span>'
+    +'① 每家把确认单截图存进相册（离线才看得到）；'
+    +'② 人数核对成「1 名」——日本酒店按人数计价，到店改会被加收；'
+    +'③ 记下免费取消期限，尤其 Agoda 那几笔；④ 1/28 与 1/31 的弘前是同一家，确认是两笔独立订单。</div>';
+
+  h+=STAYS.map(s=>{
+    const d=m.st[s.id]||{};
+    const ch=d.ch||s.ch, pay=d.pay||'unknown';
+    const tel=d.tel||s.tel||'';
+    const voucher=!!m.st[s.id+'.v'], pax=!!m.st[s.id+'.p'];
+    return '<div class="card">'
+      +'<div class="row" style="align-items:flex-start">'
+      +'<div style="min-width:0"><div class="eyebrow">'+s.from+' – '+s.to+' · '+s.n+' 晚</div>'
+      +'<div class="h2" style="font-size:16px;margin-top:5px">'+s.nm+'</div>'
+      +'<div class="sub" style="margin-top:3px">'+s.jp+' · '+s.city+' · '+(s.bf?'含早':'不含早')+'</div></div>'
+      +'<button class="chip" data-staych="'+s.id+'" style="color:'+CHAN[ch].c+';border-color:color-mix(in srgb,'+CHAN[ch].c+' 30%,var(--line))">'+CHAN[ch].n+'</button>'
+      +'</div>'
+      +'<div class="chips"><button class="chip" data-staypay="'+s.id+'">'+PAY[pay].n+'</button>'
+      +'<a class="chip" href="'+mapsQ(s.q)+'" target="_blank" rel="noopener" style="color:var(--ice)">地图 ↗</a>'
+      +(tel?'<a class="chip" href="tel:'+tel.replace(/[^0-9+]/g,'')+'">'+tel+'</a>':'')
+      +'</div>'
+      +'<div class="flt">'
+      +'<div><label>订单号 / 确认号</label><input data-stay="'+s.id+'" data-f="ref" value="'+(d.ref||'')+'" placeholder="Agoda 订单号"></div>'
+      +'<div><label>金额（日元）</label><input data-stay="'+s.id+'" data-f="amt" inputmode="numeric" value="'+(d.amt||'')+'" placeholder="0"></div>'
+      +'<div><label>免费取消到</label><input data-stay="'+s.id+'" data-f="cancel" value="'+(d.cancel||'')+'" placeholder="例：1/13 23:59"></div>'
+      +'<div><label>酒店电话</label><input data-stay="'+s.id+'" data-f="tel" inputmode="tel" value="'+(d.tel||'')+'" placeholder="017-xxx-xxxx"></div>'
+      +'</div>'
+      +'<label class="chk'+(voucher?' done':'')+'"><input type="checkbox" data-k="'+SK+'" data-id="'+s.id+'.v"'+(voucher?' checked':'')+'>'
+      +'<div style="flex:1;min-width:0"><div class="t">确认单已离线存</div><div class="m">截图存相册，别只留邮件链接</div></div></label>'
+      +'<label class="chk'+(pax?' done':'')+'"><input type="checkbox" data-k="'+SK+'" data-id="'+s.id+'.p"'+(pax?' checked':'')+'>'
+      +'<div style="flex:1;min-width:0"><div class="t">入住人数写的是 1 名</div><div class="m">含早的还要确认早餐份数</div></div></label>'
+      +'<div class="note" style="margin-top:10px">'+s.note+'</div></div>';
+  }).join('');
+
+  h+='<div class="sec"><span class="d"></span>三个渠道，各自留神</div><div class="card"><ul class="plain">'
+    +'<li><b>Agoda</b>：先看清是「已付」还是「到店付」。到店付要备现金或能刷的卡；凭证页截图，别指望酒店能看到你的订单。</li>'
+    +'<li><b>支付宝出境游</b>：订单详情里有「入住凭证」，把凭证号和二维码截图存相册；有的商家要求出示原件，提前存 PDF。</li>'
+    +'<li><b>官网 / 电话（青荷温泉）</b>：房费走 Visa，入汤税现金；送迎要 <b>1/29 去、1/31 回分开约</b>，山里没信号，确认单必须提前离线。</li>'
+    +'<li>共同点：护照上的姓（CHEN）、入住人数、早餐份数，这三样最容易在柜台出问题。</li>'
+    +'</ul></div>';
+  return h;
+}
+function paintStay(){
+  const m=stayMeta();
+  const bar=$('#staybar'), meta=$('#staymeta');
+  if(bar)bar.style.width=(m.v/STAYS.length*100)+'%';
+  if(meta)meta.textContent='确认单已离线存 '+m.v+'/7 · 入住人数已核对 '+m.p+'/7 · 已填金额 '+m.amtn+'/7'+(m.amt?'（合计 ¥'+num(m.amt)+'）':'');
+}
+
+/* ================= 全局搜索 ================= */
+let SIDX=null;
+function searchIndex(){
+  if(SIDX)return SIDX;
+  const a=[];
+  DATA.days.forEach(d=>{
+    a.push({k:'行程',t:d.city,s:md(d.date)+' '+d.wd+' · '+d.k,act:'day',v:d.date});
+    d.items.forEach(it=>a.push({k:'行程',t:it[1],s:md(d.date)+' '+d.wd,act:'day',v:d.date}));
+  });
+  STAYS.forEach(s=>a.push({k:'住宿',t:s.nm,s:s.from+'–'+s.to+' · '+s.city,act:'stay',v:s.id}));
+  Object.keys(EXP).forEach(cid=>{
+    const cc=cityCn(cid);
+    ['poi','food','shop'].forEach(tab=>(EXP[cid][tab]||[]).forEach(it=>{
+      a.push({k:'探索',t:it[0],s:cc.cn+' · '+it[1],act:'poi',v:cid+'|'+tab});
+    }));
+  });
+  DATA.calls.forEach(c=>a.push({k:'电话',t:c[0],s:c[2]+' · '+c[1],act:'tel',v:c[2]}));
+  DATA.todos.forEach(t=>a.push({k:'待办',t:t.t,s:t.m,act:'todo',v:t.id}));
+  SIDX=a;return a;
+}
+function runSearch(q){
+  q=(q||'').trim();
+  if(!q)return '<div class="sempty">输入关键词：地名、店名、车站、电话、待办</div>';
+  const low=q.toLowerCase();
+  const res=searchIndex().filter(x=>x.t.toLowerCase().indexOf(low)>=0||x.s.toLowerCase().indexOf(low)>=0).slice(0,40);
+  if(!res.length)return '<div class="sempty">没找到「'+q+'」<br>试试：青荷 / 渡轮 / 味噌 / 0176 / 早餐</div>';
+  return res.map(r=>'<button class="hit" data-hit="'+r.act+'" data-v="'+r.v+'">'
+    +'<span class="ht">'+r.t+'<span class="hs">'+r.s+'</span></span><span class="hk">'+r.k+'</span></button>').join('');
+}
+function openSearch(){
+  const s=$('#search');if(!s)return;
+  s.hidden=false;document.body.style.overflow='hidden';
+  $('#sq').value='';$('#sres').innerHTML=runSearch('');
+  setTimeout(()=>{try{$('#sq').focus();}catch(e){}},80);
+}
+function closeSearch(){
+  const s=$('#search');if(s)s.hidden=true;
+  document.body.style.overflow='';
+}
+function openSub(n){
+  sub=n;VIEW='more';
+  $$('main>section').forEach(s=>s.classList.toggle('on',s.dataset.view==='more'));
+  $$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==='more'));
+  renderMore();setHeader();window.scrollTo(0,0);
+}
+
+/* ================= 导航 ================= */
+const VIEWS={today:renderToday,days:renderDays,explore:renderExplore,todo:renderTodo,tel:renderTel,more:renderMore};
+const TITLES={
+ today:['今天',''],days:['19 天行程','函馆 · 青森 · 弘前 · 青荷 · 十和田'],
+ explore:['探索','附近 · 美食咖啡 · 值得买'],todo:['待办','按紧急度排 · 点一下就打勾'],
+ tel:['电话','9 个号码'],more:['更多','机场 · 预算 · 交通 · 装备']
+};
+function go(v){
+  if(v==='more'&&VIEW==='more')sub=null;
+  if(v==='airport'){VIEW='more';sub='airport';}
+  else VIEW=v;
+  $$('main>section').forEach(s=>s.classList.toggle('on',s.dataset.view===VIEW));
+  $$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===VIEW));
+  VIEWS[VIEW]&&VIEWS[VIEW]();
+  setHeader();
+  window.scrollTo(0,0);
+}
+function setHeader(){
+  const back=$('#back');
+  if(VIEW==='more'&&sub){
+    back.hidden=false;
+    const s=TILES.find(x=>x[0]===sub);
+    $('#hdt').textContent=s?s[1]:'更多';
+    $('#hds').textContent=s?s[2]:'';
+    return;
+  }
+  back.hidden=true;
+  $('#hdt').textContent=TITLES[VIEW][0];
+  $('#hds').textContent=headerSub(TITLES[VIEW][1]);
+}
+function headerSub(fixed){
+  if(VIEW==='today'){
+    const i=DATA.days.findIndex(x=>x.date===TODAY);
+    if(i>=0)return '第 '+(i+1)+' 天 / 19 · '+md(DATA.days[i].date);
+    return offset>0?('距出发 '+offset+' 天 · 2027/1/20'):'旅行已结束 · 2027/2/7';
+  }
+  if(VIEW==='todo'){
+    const st=store.get(K.todo,{});
+    return DATA.todos.filter(t=>st[t.id]).length+' / '+DATA.todos.length+' 已完成';
+  }
+  if(VIEW==='explore'){
+    const d=DATA.days.find(x=>x.date===TODAY);
+    return d?('按 '+cityOfDay(d).cn+' 推荐'):'按城市推荐';
+  }
+  return fixed;
+}
+function updateProgress(){
+  const st=store.get(K.todo,{});
+  const done=DATA.todos.filter(t=>st[t.id]).length;
+  const pc=$('#pcount'),bar=$('#pbar');
+  if(pc)pc.textContent=done+' / '+DATA.todos.length+' 已完成 · 勾选存在这台手机上';
+  if(bar)bar.style.width=(done/DATA.todos.length*100)+'%';
+  if(VIEW==='todo')$('#hds').textContent=done+' / '+DATA.todos.length+' 已完成';
+}
+
+/* ================= 事件 ================= */
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.id==='impFile'){importData(el.files&&el.files[0]);return;}
+  if(el.matches&&el.matches('input[type=checkbox][data-k]')){
+    const st=store.get(el.dataset.k,{});
+    st[el.dataset.id]=el.checked;store.set(el.dataset.k,st);
+    const row=el.closest('.chk');if(row)row.classList.toggle('done',el.checked);
+    if(el.dataset.k===K.todo)updateProgress();
+    if(el.dataset.k===SK)paintStay();
+    return;
+  }
+  if(el.matches&&el.matches('input[data-spend]')){
+    const d=el.dataset.spend;
+    const v=String(el.value).replace(/[^0-9]/g,'');
+    el.value=v;
+    const m=store.get(K.spend,{});
+    if(v===''||v==='0')delete m[d];else m[d]=v;
+    store.set(K.spend,m);refreshMoney();return;
+  }
+  if(el.matches&&el.matches('input[data-stay]')){
+    const id=el.dataset.stay,f=el.dataset.f;
+    const s=store.get(SK,{});s[id]=s[id]||{};s[id][f]=el.value;store.set(SK,s);
+    if(f==='amt')paintStay();
+    return;
+  }
+  if(el.matches&&el.matches('input[data-fl]')){
+    const p=el.dataset.fl.split('.');
+    if(p[0]==='legs')FL.legs[p[1]][p[2]]=el.value;else FL[p[0]]=el.value;
+    saveFL();renderSub();setHeader();
+  }
+});
+document.addEventListener('toggle',e=>{
+  const d=e.target;
+  if(!d.matches||!d.matches('details.day')||!d.dataset.date)return;
+  if(d.open)openDays.add(d.dataset.date);else openDays.delete(d.dataset.date);
+},true);
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('#sbtn')){openSearch();return;}
+  if(t.closest('#expBtn')){exportData();return;}
+  if(t.closest('#sclose')){closeSearch();return;}
+  const hit=t.closest('[data-hit]');
+  if(hit){
+    const act=hit.dataset.hit,v=hit.dataset.v;closeSearch();
+    if(act==='day'){openDays.add(v);VIEW='days';go('days');setTimeout(()=>{const el=document.getElementById('d-'+v);if(el){el.open=true;el.scrollIntoView({block:'start'});}},90);}
+    else if(act==='stay'){openSub('stay');}
+    else if(act==='poi'){const p=v.split('|');store.set(K.city,p[0]);exTab=p[1];go('explore');}
+    else if(act==='tel'){go('tel');}
+    else if(act==='todo'){go('todo');}
+    return;
+  }
+  const op=t.closest('[data-open]'); if(op){e.preventDefault();openSub(op.dataset.open);return;}
+  if(t.closest('#back')){if(sub){sub=null;renderMore();setHeader();}return;}
+  const j=t.closest('[data-jump]'); if(j){e.preventDefault();const dt=j.dataset.jump;openDays.add(dt);sub=null;VIEW='days';
+    go('days');setTimeout(()=>{const el=document.getElementById('d-'+dt);if(el){el.open=true;el.scrollIntoView({block:'start'});}},90);return;}
+  const sc=t.closest('[data-scroll]'); if(sc){const el=document.getElementById('d-'+sc.dataset.scroll);if(el){openDays.add(sc.dataset.scroll);el.open=true;el.scrollIntoView({block:'start'});}return;}
+  const g=t.closest('[data-go]'); if(g){e.preventDefault();go(g.dataset.go);return;}
+  if(t.closest('[data-today]')){go('today');return;}
+  const sb=t.closest('[data-sub]'); if(sb){sub=sb.dataset.sub;renderMore();setHeader();window.scrollTo(0,0);return;}
+  const vn=t.closest('[data-via]'); if(vn){FL.via=vn.dataset.via;saveFL();renderSub();return;}
+  const scc=t.closest('[data-staych]'); if(scc){const id=scc.dataset.staych;const s=store.get(SK,{});
+    const cur=(s[id]&&s[id].ch)||((STAYS.find(x=>x.id===id)||{}).ch)||'agoda';
+    s[id]=s[id]||{};s[id].ch=CHORDER[(CHORDER.indexOf(cur)+1)%CHORDER.length];store.set(SK,s);renderSub();return;}
+  const scp=t.closest('[data-staypay]'); if(scp){const id=scp.dataset.staypay;const s=store.get(SK,{});
+    const cur=(s[id]&&s[id].pay)||'unknown';
+    s[id]=s[id]||{};s[id].pay=PAYORDER[(PAYORDER.indexOf(cur)+1)%PAYORDER.length];store.set(SK,s);renderSub();return;}
+  const cst=t.closest('[data-cashset]'); if(cst){store.set(K.cash,parseInt(cst.dataset.cashset,10));renderSub();return;}
+  const cst2=t.closest('[data-cash]'); if(cst2){const dir=parseInt(cst2.dataset.cash,10);let v=budgetTotal()+dir*10000;if(v<50000)v=50000;store.set(K.cash,v);renderSub();return;}
+  const cx=t.closest('[data-city]'); if(cx){store.set(K.city,cx.dataset.city);renderExplore();setHeader();return;}
+  const tb=t.closest('[data-tab]'); if(tb){exTab=tb.dataset.tab;renderExplore();return;}
+  if(t.closest('[data-locate]')){detect();return;}
+  if(t.closest('[data-exsearch]')){
+    const q=($('#exq')||{}).value||'';
+    if(!q.trim()){toast('先输点东西');return;}
+    window.open(mapsNear(q.trim(),cityCn(cityOfCur()).jp),'_blank');return;}
+  if(t.id==='resetAll'){store.set(K.todo,{});store.set(K.gear,{});toast('已清空所有勾选');renderSub();return;}
+});
+function cityOfCur(){const s=store.get(K.city,'');return CITYLIST.indexOf(s)>=0?s:currentCity().id;}
+$$('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+
+/* ================= 主题 / 启动 ================= */
+(function(){
+  const q=$('#sq'),r=$('#sres');
+  if(!q)return;
+  q.addEventListener('input',()=>{r.innerHTML=runSearch(q.value);});
+  q.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeSearch();}});
+})();
+const themeBtn=$('#theme');
+function applyTheme(t){document.body.classList.toggle('light',t==='light');themeBtn.textContent=t==='light'?'☀':'◐';store.set(K.theme,t);}
+themeBtn.addEventListener('click',()=>applyTheme(document.body.classList.contains('light')?'dark':'light'));
+applyTheme(store.get(K.theme,'dark'));
+(function init(){
+  const h=location.hash||'';
+  if(/^#d-\d{4}-\d{2}-\d{2}$/.test(h)){openDays.add(h.slice(3));go('days');}
+  else if(/^#sub-[a-z]+$/.test(h)){openSub(h.slice(5));}
+  else go('today');
+})();
+
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
+</script>
+</body>
+</html>
